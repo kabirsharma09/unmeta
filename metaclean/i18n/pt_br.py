@@ -185,7 +185,7 @@ PAGES = [
         "slug": "pt-br",
         "nav": "Início",
         "kind": "tool",
-        "title": "Remover Metadados de Fotos, Vídeos e PDFs Grátis | UnMeta",
+        "title": "Removedor de Metadados Grátis: Fotos, Vídeos e PDFs",
         "description": "Removedor de metadados grátis no navegador. Tire EXIF, localização GPS, rótulos de IA e autor de fotos, vídeos, áudios e PDFs. Sem upload, sem cadastro.",
         "h1": "Limpe suas fotos e vídeos <mark class=\"swipe\">antes</mark> de compartilhar.",
         "lead": "Toda foto e todo vídeo carregam detalhes ocultos: onde foram feitos, o celular usado, quem você é e se uma IA os criou. O UnMeta mostra o que tem ali e remove, sem enviar nada e sem mudar um único pixel ou som.",
@@ -372,27 +372,52 @@ PAGES = [
         "key": "remove-metadata-from-video",
         "slug": "pt-br/remover-metadados-de-video",
         "nav": "Remover metadados de vídeos",
-        "title": "Remover Metadados de Vídeos (MP4, MOV) de até 4 GB | UnMeta",
-        "description": "Remova localização, modelo do celular, data de gravação e rótulos de IA de vídeos MP4 e MOV sem recodificar. Arquivos de até 4 GB, processados no navegador.",
-        "h1": "Remova os metadados de <mark class=\"swipe\">vídeos</mark> sem recodificar",
-        "lead": "Vídeos de celular guardam onde foram gravados, o modelo do celular e a hora exata. O UnMeta remove esses dados de arquivos MP4 e MOV de até 4 GB. Cada quadro é copiado como está, e o arquivo mantém exatamente o mesmo tamanho.",
+        "title": "Remover Metadados de Vídeo Online Grátis | UnMeta",
+        "description": "Remova e limpe os metadados de vídeos MP4 e MOV online e grátis: localização, celular, data e rótulos de IA. Sem upload, sem recodificar, até 4 GB.",
+        "h1": "Remover metadados de <mark class=\"swipe\">vídeo</mark> online e grátis",
+        "lead": "Escolha o vídeo e o UnMeta mostra o que ele carrega: onde foi gravado, o modelo do celular, a data e a hora e rótulos de IA. Depois limpa esses metadados no seu navegador, sem enviar o vídeo para nenhum servidor e sem recodificar: cada quadro e o som ficam exatamente iguais.",
         "body": [
-            sec("O que um vídeo de celular carrega",
-                ul("iPhone: localização (ISO 6709), marca e modelo, versão do iOS, data de criação e um vínculo com a Live Photo",
-                   "Android: localização no cabeçalho do vídeo, data de gravação e às vezes o modelo do aparelho",
-                   "Câmeras de ação: números de série e firmware da GoPro e da DJI em blocos do fabricante",
-                   "Editores e ferramentas de vídeo com IA: histórico de edição em XMP e Content Credentials C2PA")),
+            sec("O que fica escondido num vídeo",
+                "<p class=\"answer\"><strong>Resposta curta:</strong> todo vídeo de celular grava metadados junto com a imagem. "
+                "Eles vão junto quando você envia o arquivo original (como documento no WhatsApp, por e-mail, Google Drive, AirDrop ou num site).</p>"
+                + ul("<strong>Localização:</strong> as coordenadas de onde o vídeo foi gravado, muitas vezes com precisão de metros",
+                     "<strong>Aparelho:</strong> marca e modelo do celular (iPhone, Samsung, Xiaomi…), versão do sistema e, em câmeras como GoPro e DJI, o número de série",
+                     "<strong>Data e hora:</strong> quando o vídeo foi gravado e editado, com o fuso horário",
+                     "<strong>App de edição e IA:</strong> histórico do CapCut, Premiere e outros editores, e rótulos de IA (Content Credentials C2PA) que o Instagram e o TikTok leem")),
+            sec("Como remover os metadados de um vídeo",
+                ul("<strong>1. Escolha o vídeo</strong> no botão acima (no celular, abre a galeria). MP4, MOV, M4V e 3GP, até 4 GB.",
+                   "<strong>2. Veja o que ele revela:</strong> localização, aparelho, datas e rótulos de IA aparecem em linguagem simples.",
+                   "<strong>3. Toque em Limpar</strong> e baixe a cópia limpa. O UnMeta lê a cópia de novo para confirmar que nada privado ficou.")
+                + "<p>Funciona no navegador do celular (iPhone e Android) e do computador, sem instalar nada e sem cadastro. "
+                  "Depois da primeira visita, funciona até sem internet.</p>"),
+            sec("Limpar metadados de vídeo para postar no TikTok, Reels e Shorts",
+                "<p>Muita gente limpa os metadados antes de postar cortes e vídeos. O UnMeta remove o que fica <em>em volta</em> do vídeo: "
+                "localização, aparelho, datas, app de edição e rótulos de IA. Assim a plataforma não recebe esses dados do arquivo.</p>"
+                + ul("Remove: localização, modelo do celular, datas, nome do app de edição, rótulos de IA (C2PA) e textos escondidos",
+                     "Não muda: os quadros e o som, que são copiados byte por byte (por isso não há perda de qualidade)")
+                + "<p><strong>Seja honesto com você mesmo:</strong> limpar metadados não faz um vídeo repostado parecer “novo”. "
+                  "As plataformas reconhecem conteúdo repetido analisando a própria imagem e o áudio, não os metadados. "
+                  "E se o vídeo foi feito com IA, as regras das plataformas pedem que você informe.</p>"),
             sec("Como continua sem perdas, mesmo em arquivos grandes",
                 "<p>O UnMeta lê só os pequenos blocos de metadados do arquivo, em partes, e nunca carrega o vídeo inteiro. "
-                "Ele apaga os detalhes no lugar, para que cada posição de byte continue válida, e monta a cópia limpa com os quadros intactos "
-                "do original. O resultado toca exatamente como antes e tem o mesmo tamanho.</p>"
+                "Ele apaga os detalhes no lugar e monta a cópia limpa com os quadros intactos do original. "
+                "O resultado toca exatamente como antes e tem o mesmo tamanho.</p>"
                 + ul("Formatos: MP4, MOV, M4V, 3GP; áudio em M4A, MP3 e WAV", "Tamanho: até 4 GB por vídeo",
-                     "Conferido: a cópia limpa é lida de novo e também vasculhada em busca de qualquer texto que foi removido")
+                     "Conferido: a cópia limpa é lida de novo e vasculhada em busca de qualquer texto que foi removido")
                 + f"<p>{PROMISE}</p>"),
         ],
+        "steps": [("Escolha o vídeo", "Toque em Escolher arquivos e selecione o vídeo na galeria ou no computador."),
+                  ("Veja os metadados", "O UnMeta lista a localização, o aparelho, as datas e os rótulos de IA encontrados."),
+                  ("Limpe e baixe", "Toque em Limpar e baixe a cópia limpa. Ela é conferida de novo antes do download.")],
         "faq": [
+            ("Como remover os metadados de um vídeo online e grátis?",
+             "Abra o UnMeta, escolha o vídeo e toque em Limpar. É grátis, sem cadastro e sem limite diário, e o vídeo é limpo no seu navegador: ele nunca é enviado para um servidor."),
+            ("Como limpar os metadados de um vídeo no celular?",
+             "Abra esta página no navegador do celular (Safari no iPhone, Chrome no Android), toque em Escolher arquivos, selecione o vídeo na galeria e toque em Limpar. A cópia limpa fica nos seus downloads."),
             ("Remover os metadados de um vídeo recodifica o vídeo?",
              "Não. O UnMeta muda só os blocos de metadados e copia os dados de vídeo e som exatamente. O MP4 ou MOV limpo tem o mesmo tamanho do original."),
+            ("Limpar os metadados evita que o TikTok ou o Instagram detectem um vídeo repostado?",
+             "Não. As plataformas reconhecem conteúdo repetido pela imagem e pelo áudio, que o UnMeta não altera. Limpar os metadados protege sua privacidade (localização, aparelho, datas) e remove rótulos de IA do arquivo."),
             ("Vídeos do iPhone têm localização?",
              "Sim, quando os Serviços de Localização estão ativados para a Câmera. Os vídeos do iPhone guardam a localização nas chaves de metadados da Apple, junto com o modelo do celular e a data de criação."),
             ("Qual o tamanho máximo de vídeo que posso limpar?",

@@ -6,7 +6,7 @@ the FAQ and the structured data all come from here, so the visible FAQ and the F
 """
 from __future__ import annotations
 
-UPDATED = "2026-11-17"
+UPDATED = "2026-12-12"
 PUBLISHED = "2026-11-17"   # when the site launched; guides carry it as datePublished
 
 # The short promise repeated on every page, so each one can be read on its own.
@@ -94,9 +94,9 @@ PAGES: list[dict] = [
     {
         "slug": "remove-ai-info-instagram",
         "nav": "Instagram “AI info”",
-        "title": "Remove the Data Behind Instagram’s “AI info” Label | UnMeta",
-        "description": "Real photo labelled “AI info” on Instagram? It’s usually hidden Content Credentials or IPTC data. See it and remove it in your browser, losslessly.",
-        "h1": "Remove the data behind Instagram’s <mark class=\"swipe\">AI info</mark> label",
+        "title": "How to Remove AI Info from Instagram Posts Before Posting",
+        "description": "Real photo labelled “AI info” on Instagram? Remove the hidden Content Credentials and IPTC data behind the label before posting. Free, in your browser.",
+        "h1": "How to remove <mark class=\"swipe\">AI info</mark> from an Instagram post before posting",
         "lead": "Instagram adds “AI info” when a photo’s hidden details say an AI tool touched it, even a one-click clean-up in Photoshop or Magic Editor. UnMeta shows those details and removes them before you post, without changing a pixel.",
         "body": [
             sec("Why a real photo gets labelled",
@@ -129,6 +129,8 @@ PAGES: list[dict] = [
                   ("Clean it", "Keep “Nothing private” and press Clean. The copy is checked again afterwards."),
                   ("Post the clean copy", "Upload the downloaded copy to Instagram, not the original.")],
         "faq": [
+            ("How do I remove AI info from an Instagram post before posting?",
+             "Open UnMeta, choose the photo, check the “AI label” line, press Clean, then post the downloaded clean copy instead of the original. This removes the Content Credentials and IPTC data that Instagram reads to add the label."),
             ("Will this stop Instagram showing “AI info”?",
              "If the label came from the photo’s hidden details, removing them leaves Instagram nothing to read. Instagram can still add the label through its own detection, through invisible watermarks, or if you choose to label the post yourself."),
             ("Why does Instagram say “AI info” on a photo I took?",
@@ -282,7 +284,7 @@ PAGES: list[dict] = [
     {
         "slug": "remove-metadata-from-audio",
         "nav": "Remove metadata from audio",
-        "title": "Remove Metadata from MP3, M4A and WAV Files | UnMeta",
+        "title": "Remove Metadata from MP3 and Audio Files, Free | UnMeta",
         "description": "Remove ID3 tags, recording location, device and names from MP3, M4A voice memos and WAV files in your browser. The sound is never re-encoded.",
         "h1": "Remove <mark class=\"swipe\">metadata</mark> from audio and voice memos",
         "lead": "Voice memos can carry where they were recorded and the phone that made them. Music and podcast files carry names, comments and software tags. UnMeta removes them in your browser and copies the sound exactly.",
@@ -310,6 +312,8 @@ PAGES: list[dict] = [
                   ("See what they reveal", "Each recording lists its location, device, names and tags."),
                   ("Clean and download", "Press Clean. The sound is copied exactly; only the details around it change.")],
         "faq": [
+            ("How do I remove all metadata from an MP3 or audio file?",
+             "Open UnMeta, choose the MP3, M4A or WAV file and press Clean. It removes every tag, title, artist, comment, cover art, location and software name, and copies the sound byte for byte. It is free and the file never leaves your device."),
             ("Do iPhone voice memos contain location?",
              "They can. Voice Memos can save where a recording was made, and the file also records the device and date. UnMeta shows and removes them."),
             ("How do I remove ID3 tags from an MP3?",
