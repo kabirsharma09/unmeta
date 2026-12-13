@@ -35,7 +35,7 @@ from metaclean.pages import PAGES
 files = export('$OUT', 'https://unmeta.example')
 h = open('$OUT/_headers').read()
 assert all(f'/{p[\"slug\"]}/*' in h for p in PAGES), 'page without a policy'
-assert \"connect-src 'none'\" in open('$OUT/index.html').read()
+assert 'connect-src https://unmeta.vercel.app/_vercel/insights/;' in open('$OUT/index.html').read()
 print(len(files), 'files ok')
 "
 rm -rf "$(dirname "$OUT")"
@@ -50,7 +50,7 @@ paths = ["/"] + [f"/{p['slug']}/" for p in PAGES] + [f"/{s}/" for s in TRANSLATE
 for path in paths:
     r = c.get(path)
     csp = r.headers["Content-Security-Policy"]
-    assert r.status_code == 200 and "connect-src 'none'" in csp and "frame-ancestors 'none'" in csp, path
+    assert r.status_code == 200 and "connect-src https://unmeta.vercel.app/_vercel/insights/;" in csp and "frame-ancestors 'none'" in csp, path
     for h in ["X-Content-Type-Options", "Referrer-Policy", "Permissions-Policy", "Cross-Origin-Opener-Policy"]:
         assert h in r.headers, (path, h)
 print(f"{len(paths)} pages ok")

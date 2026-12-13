@@ -21,7 +21,7 @@ Add UnMeta as an alternative to: metadata2go, ExifCleaner, ExifTool, ExifPurge, 
 **Description:**
 UnMeta removes hidden metadata (GPS location, phone model and serial number, names, dates, AI labels such as
 C2PA Content Credentials) from photos, videos, audio and PDF/Office documents. Everything happens in your browser:
-files are never uploaded, and the page is technically blocked from sending data, so it even works with Wi-Fi off.
+files are never uploaded, and the page is technically blocked from sending them anywhere, so it even works with Wi-Fi off.
 It never re-encodes the picture or sound; it removes only the details around them and checks the picture data is
 byte-for-byte identical afterwards. No account, no ads, no daily limit. Photos up to 200 MB, videos up to 4 GB.
 
@@ -35,8 +35,8 @@ byte-for-byte identical afterwards. No account, no ads, no daily limit. Photos u
 I built UnMeta because most "remove EXIF online" tools upload your photo to a server to clean it, re-compress it,
 or both, which defeats the point for anything sensitive.
 
-UnMeta runs entirely in the browser (a TypeScript engine in a Web Worker). The page's Content-Security-Policy is
-`connect-src 'none'`, so it can't send data anywhere even if it wanted to; you can check by turning off Wi-Fi.
+UnMeta runs entirely in the browser (a TypeScript engine in a Web Worker). The page's Content-Security-Policy only lets it
+reach one address, a cookieless page-view counter, and the worker that reads your files can't connect anywhere; you can check by turning off Wi-Fi.
 
 What it does differently:
 - Lossless: it edits only the metadata structures (JPEG segments, PNG chunks, HEIC/MP4 boxes, TIFF/RAW fields,

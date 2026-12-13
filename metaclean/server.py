@@ -92,12 +92,13 @@ Photos: JPEG, PNG, WebP, HEIC, HEIF, AVIF, TIFF, DNG, CR2, CR3, NEF, ARW, ORF, R
 
 **Privacy**
 
-UnMeta processes files entirely in the browser (a Web Worker); the server only serves the page, and the page's Content-Security-Policy (connect-src 'none') blocks it from sending data anywhere. A service worker keeps an offline copy of the app's own files only. No accounts, cookies or analytics.
+UnMeta processes files entirely in the browser (a Web Worker); the server only serves the page, and the page's Content-Security-Policy blocks it from sending your files anywhere: the only address it may contact is UnMeta's own anonymous visit counter (Vercel Web Analytics, cookieless). A service worker keeps an offline copy of the app's own files only. No accounts, cookies or ads.
 """
-# The page may not send anything anywhere (connect-src 'none'). The service worker gets its own policy: it may fetch
+# The page may send nothing anywhere except an anonymous page view to this site's own Vercel Web Analytics endpoint
+# (one exact path on the production address; files never go there). The service worker gets its own policy: it may fetch
 # UnMeta's own files from this origin, so it can keep an offline copy, and nothing else.
 PAGE_CSP = ("default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob:; media-src blob:; "
-            "font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+            "font-src 'self'; manifest-src 'self'; connect-src https://unmeta.vercel.app/_vercel/insights/; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 # (CSP3's `webrtc 'block'` is not supported by Chrome and only logs console errors; WebRTC would need attacker script,
 #  which script-src 'self' already rules out.)
 # The engine worker reads files and posts results back; it needs nothing from the network at all.
@@ -277,6 +278,9 @@ def create_app() -> Flask:
         html = re.sub(r'(/static/[\w./-]+\.(?:css|js))\?v=\w+', lambda m: f"{m.group(1)}?v={_asset_hash(m.group(1))}", html)
         if PUBLIC_URL:
             html = html.replace('"@id": "#app",', f'"@id": "{PUBLIC_URL}/#app",\n      "url": "{PUBLIC_URL}/",')
+        if PUBLIC_URL == VERCEL_URL:
+            # Vercel Web Analytics: cookieless page-view counts, served and collected on this site's own address
+            html = html.replace("</head>", '<script defer src="/_vercel/insights/script.js"></script>\n</head>', 1)
         return html
 
     def finish(html: str, key: str = "") -> str:
@@ -572,7 +576,7 @@ def export(out_dir, public_url: str = "") -> list[str]:
         robots = "" if PUBLIC_URL else "\n  X-Robots-Tag: noindex, nofollow"
         (out / "_headers").write_text(
             "# Security headers for Netlify / Cloudflare Pages. Each path gets exactly one Content-Security-Policy:\n"
-            "# the page and its worker may connect nowhere; the service worker may fetch this site's own files.\n"
+            "# the worker may connect nowhere, the page only to its own visit counter; the service worker may fetch this site's own files.\n"
             f"/*\n{common}{robots}\n\n"
             f"/\n  Content-Security-Policy: {PAGE_CSP}\n  Cache-Control: no-cache\n\n"
             f"/index.html\n  Content-Security-Policy: {PAGE_CSP}\n  Cache-Control: no-cache\n\n"

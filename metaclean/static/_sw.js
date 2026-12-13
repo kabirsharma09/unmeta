@@ -22,7 +22,7 @@ self.addEventListener("fetch", event => {
   const req = event.request;
   const url = new URL(req.url);
   if (req.method !== "GET") return;
-  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/") || url.pathname.startsWith("/_vercel/")) return;
 
   // The page: fresh from the network when online (so updates arrive), the saved copy when offline.
   if (req.mode === "navigate") {

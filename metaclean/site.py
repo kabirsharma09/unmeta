@@ -87,7 +87,7 @@ STATS = [("0 bytes", "of your files sent anywhere. The page is blocked from uplo
 VS = [("Where your file goes", "Stays in your browser", "Uploaded to their server"),
       ("Picture and sound", "Untouched, checked byte for byte", "Often re-saved or re-compressed"),
       ("Limits", "None per day. Videos up to 4 GB", "A few files a day, or a size cap"),
-      ("Account and ads", "No account, no ads, no tracking", "Sign-up for more, ads on the page"),
+      ("Account and ads", "No account, no ads, no cookies", "Sign-up for more, ads on the page"),
       ("AI labels (C2PA, IPTC)", "Found and removed", "Often missed"),
       ("Proof", "Works with Wi-Fi off; every copy re-checked", "Trust their privacy policy")]
 

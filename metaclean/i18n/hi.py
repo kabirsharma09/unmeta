@@ -5,7 +5,7 @@ LANG = "hi"
 LOCALE = "hi_IN"
 NAME = "हिन्दी"
 
-PROMISE = ("UnMeta आपके ब्राउज़र के अंदर ही काम करता है: फ़ाइल कभी अपलोड नहीं होती, पेज को कुछ भी भेजने से रोका गया है, "
+PROMISE = ("UnMeta आपके ब्राउज़र के अंदर ही काम करता है: फ़ाइल कभी अपलोड नहीं होती, पेज को आपकी फ़ाइलें भेजने से रोका गया है, "
            "और फ़ोटो या आवाज़ को कभी दोबारा एन्कोड नहीं किया जाता।")
 
 UI = {
@@ -99,7 +99,7 @@ UI = {
     "Names and dates": "नाम और तारीखें",
     "Never leaves your browser": "आपके ब्राउज़र से बाहर नहीं जाती",
     "Never uploaded": "कभी अपलोड नहीं",
-    "No account, no ads, no tracking": "न अकाउंट, न विज्ञापन, न ट्रैकिंग",
+    "No account, no ads, no cookies": "न अकाउंट, न विज्ञापन, न कुकीज़",
     "No quality loss": "क्वालिटी में कोई कमी नहीं",
     "No sign-up or limits": "न साइन-अप, न सीमा",
     "None per day. Videos up to 4 GB": "रोज़ की कोई सीमा नहीं। वीडियो 4 GB तक",
@@ -137,11 +137,11 @@ UI = {
     "Skip to content": "सीधे कंटेंट पर जाएँ",
     "Start over": "फिर से शुरू करें",
     "Stays in your browser": "आपके ब्राउज़र में ही रहती है",
-    "The free metadata remover that never sees your files. Works offline. No cookies, analytics or accounts.":
-        "मुफ़्त मेटाडेटा रिमूवर जो आपकी फ़ाइलें कभी नहीं देखता। ऑफ़लाइन भी चलता है। न कुकीज़, न एनालिटिक्स, न अकाउंट।",
+    "The free metadata remover that never sees your files. Works offline. No cookies, ads or accounts.":
+        "मुफ़्त मेटाडेटा रिमूवर जो आपकी फ़ाइलें कभी नहीं देखता। ऑफ़लाइन भी चलता है। न कुकीज़, न विज्ञापन, न अकाउंट।",
     "Trust their privacy policy": "उनकी प्राइवेसी पॉलिसी पर भरोसा करें",
-    "Turn off your Wi-Fi now and clean a photo: it still works. After your first visit it even opens offline. The browser also blocks this page from uploading anything.":
-        "अभी अपना Wi-Fi बंद करें और एक फ़ोटो साफ़ करें: यह फिर भी चलेगा। पहली बार आने के बाद यह ऑफ़लाइन भी खुल जाता है। ब्राउज़र भी इस पेज को कुछ भी अपलोड करने से रोकता है।",
+    "Turn off your Wi-Fi now and clean a photo: it still works. After your first visit it even opens offline. The browser also blocks this page from uploading your files.":
+        "अभी अपना Wi-Fi बंद करें और एक फ़ोटो साफ़ करें: यह फिर भी चलेगा। पहली बार आने के बाद यह ऑफ़लाइन भी खुल जाता है। ब्राउज़र भी इस पेज को आपकी फ़ाइलें अपलोड करने से रोकता है।",
     "UnMeta compared with upload-based removers": "UnMeta बनाम अपलोड करने वाले रिमूवर",
     "UnMeta home": "UnMeta होम",
     "UnMeta in numbers": "आँकड़ों में UnMeta",
@@ -198,7 +198,7 @@ PAGES = [
                      "<strong>AI लेबल:</strong> Content Credentials (C2PA), IPTC सोर्स टाइप और AI प्रॉम्प्ट। Instagram, LinkedIn और TikTok इन्हें पढ़ते हैं।",
                      "<strong>छिपी कॉपियाँ:</strong> फ़ाइल के अंदर सेव थंबनेल और मोशन-फ़ोटो वीडियो वह भी दिखा सकते हैं जो आपने क्रॉप करके हटाया था।")),
             sec("ख़ुद जाँच कर देखें", ul(
-                "<strong>अपना Wi-Fi बंद करें।</strong> फिर एक फ़ोटो साफ़ करें। यह फिर भी चलेगा, क्योंकि फ़ोटो आपके ब्राउज़र के अंदर ही पढ़ी और साफ़ की जाती है। पेज को कुछ भी भेजने की इजाज़त नहीं है: उसकी सिक्योरिटी पॉलिसी यही कहती है, और आपका ब्राउज़र इसे लागू करता है।",
+                "<strong>अपना Wi-Fi बंद करें।</strong> फिर एक फ़ोटो साफ़ करें। यह फिर भी चलेगा, क्योंकि फ़ोटो आपके ब्राउज़र के अंदर ही पढ़ी और साफ़ की जाती है। पेज को आपकी फ़ाइलें कहीं भी भेजने की इजाज़त नहीं है: उसकी सिक्योरिटी पॉलिसी यही कहती है, और आपका ब्राउज़र इसे लागू करता है।",
                 "<strong>फ़ोटो की तुलना करें।</strong> UnMeta सिर्फ़ फ़ोटो के आस-पास की डिटेल्स बदलता है और फ़ोटो को कभी दोबारा सेव नहीं करता। वीडियो के फ़्रेम और आवाज़ सीधे ओरिजिनल फ़ाइल से कॉपी किए जाते हैं।",
                 "<strong>साफ़ कॉपी के अंदर देखें।</strong> इसे किसी भी मेटाडेटा व्यूअर में खोलें, डिटेल्स गायब मिलेंगी। UnMeta भी हर कॉपी को शुरू से दोबारा पढ़ता है और बताता है अगर कुछ रह गया हो।")),
             sec("यह क्या नहीं कर सकता", ul(

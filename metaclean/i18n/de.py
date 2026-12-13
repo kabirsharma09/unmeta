@@ -5,7 +5,7 @@ LANG = "de"
 LOCALE = "de_DE"
 NAME = "Deutsch"
 
-PROMISE = ("UnMeta arbeitet in deinem Browser: Die Datei wird nie hochgeladen, die Seite darf nichts senden, "
+PROMISE = ("UnMeta arbeitet in deinem Browser: Die Datei wird nie hochgeladen, die Seite darf deine Dateien nicht senden, "
            "und Bild oder Ton werden nie neu kodiert.")
 
 UI = {
@@ -99,7 +99,7 @@ UI = {
     "Names and dates": "Namen und Daten",
     "Never leaves your browser": "Verlässt nie deinen Browser",
     "Never uploaded": "Nie hochgeladen",
-    "No account, no ads, no tracking": "Kein Konto, keine Werbung, kein Tracking",
+    "No account, no ads, no cookies": "Kein Konto, keine Werbung, keine Cookies",
     "No quality loss": "Kein Qualitätsverlust",
     "No sign-up or limits": "Ohne Anmeldung und Limits",
     "None per day. Videos up to 4 GB": "Kein Tageslimit. Videos bis 4 GB",
@@ -137,11 +137,11 @@ UI = {
     "Skip to content": "Zum Inhalt springen",
     "Start over": "Neu beginnen",
     "Stays in your browser": "Bleibt in deinem Browser",
-    "The free metadata remover that never sees your files. Works offline. No cookies, analytics or accounts.":
-        "Der kostenlose Metadaten-Entferner, der deine Dateien nie sieht. Funktioniert offline. Keine Cookies, keine Analyse, keine Konten.",
+    "The free metadata remover that never sees your files. Works offline. No cookies, ads or accounts.":
+        "Der kostenlose Metadaten-Entferner, der deine Dateien nie sieht. Funktioniert offline. Keine Cookies, keine Werbung, keine Konten.",
     "Trust their privacy policy": "Ihrer Datenschutzerklärung vertrauen",
-    "Turn off your Wi-Fi now and clean a photo: it still works. After your first visit it even opens offline. The browser also blocks this page from uploading anything.":
-        "Schalte jetzt dein WLAN aus und bereinige ein Foto: Es funktioniert trotzdem. Nach deinem ersten Besuch öffnet es sich sogar offline. Außerdem verhindert der Browser, dass diese Seite etwas hochlädt.",
+    "Turn off your Wi-Fi now and clean a photo: it still works. After your first visit it even opens offline. The browser also blocks this page from uploading your files.":
+        "Schalte jetzt dein WLAN aus und bereinige ein Foto: Es funktioniert trotzdem. Nach deinem ersten Besuch öffnet es sich sogar offline. Außerdem verhindert der Browser, dass diese Seite deine Dateien hochlädt.",
     "UnMeta compared with upload-based removers": "UnMeta im Vergleich mit Tools, die hochladen",
     "UnMeta home": "UnMeta Startseite",
     "UnMeta in numbers": "UnMeta in Zahlen",
@@ -198,7 +198,7 @@ PAGES = [
                      "<strong>KI-Labels:</strong> Content Credentials (C2PA), IPTC-Quelltypen und KI-Prompts. Instagram, LinkedIn und TikTok lesen sie aus.",
                      "<strong>Versteckte Kopien:</strong> In der Datei gespeicherte Vorschaubilder und Motion-Photo-Videos können zeigen, was du weggeschnitten hast.")),
             sec("Prüf es selbst",
-                ul("<strong>Schalte dein WLAN aus.</strong> Bereinige dann ein Foto. Es funktioniert trotzdem, weil das Foto in deinem Browser gelesen und bereinigt wird. Die Seite darf nichts senden: Ihre Sicherheitsrichtlinie legt das fest, und dein Browser setzt es durch.",
+                ul("<strong>Schalte dein WLAN aus.</strong> Bereinige dann ein Foto. Es funktioniert trotzdem, weil das Foto in deinem Browser gelesen und bereinigt wird. Die Seite darf deine Dateien nicht senden: Ihre Sicherheitsrichtlinie legt das fest, und dein Browser setzt es durch.",
                    "<strong>Vergleiche das Bild.</strong> UnMeta bearbeitet nur die Details rund um das Bild und speichert das Bild selbst nie neu. Videobilder und Ton werden direkt aus der Originaldatei kopiert.",
                    "<strong>Schau in die saubere Kopie.</strong> Öffne sie in einem beliebigen Metadaten-Viewer, und die Details sind weg. UnMeta liest außerdem jede Kopie noch einmal von Grund auf und sagt dir, falls etwas übrig geblieben ist.")),
             sec("Was es nicht kann",

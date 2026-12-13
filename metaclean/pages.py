@@ -10,7 +10,7 @@ UPDATED = "2026-12-12"
 PUBLISHED = "2026-11-17"   # when the site launched; guides carry it as datePublished
 
 # The short promise repeated on every page, so each one can be read on its own.
-PROMISE = ("UnMeta works inside your browser: the file is never uploaded, the page is blocked from sending anything, "
+PROMISE = ("UnMeta works inside your browser: the file is never uploaded, the page is blocked from sending it anywhere, "
            "and the picture or sound itself is never re-encoded.")
 
 
@@ -566,7 +566,7 @@ PAGES: list[dict] = [
                 + "<p>Services change their limits and features. Check each site before you rely on a detail here, and tell us if "
                   "something has changed.</p>"),
             sec("Where UnMeta is different",
-                ul("<strong>Nothing leaves your device.</strong> The page’s security policy blocks it from sending data, and it works with Wi-Fi off.",
+                ul("<strong>Nothing leaves your device.</strong> The page’s security policy blocks it from sending your files, and it works with Wi-Fi off.",
                    "<strong>Nothing is re-encoded.</strong> Photos, video frames and sound are copied byte for byte, and every clean copy is read again to check.",
                    "<strong>It reads AI labels.</strong> C2PA Content Credentials, IPTC Digital Source Type and AI prompts are found and named in plain words.",
                    "<strong>It says what it can’t do.</strong> Invisible watermarks and anything visible in the picture stay.")),
@@ -719,10 +719,10 @@ PAGES: list[dict] = [
         "title": "About UnMeta: How It Works and What It Promises",
         "description": "UnMeta is a free tool that shows and removes hidden details from photos, videos and recordings inside your browser. How it works, and the promises it makes.",
         "h1": "About UnMeta",
-        "lead": "UnMeta shows what a photo, video or recording reveals about you, and removes it without uploading the file or changing the picture or sound. It’s free, with no account, no ads and no tracking.",
+        "lead": "UnMeta shows what a photo, video or recording reveals about you, and removes it without uploading the file or changing the picture or sound. It’s free, with no account, no ads and no cookies.",
         "body": [
             sec("Three promises",
-                ul("<strong>Nothing is uploaded.</strong> Files are read and cleaned in your browser. The page’s security policy blocks it from sending data anywhere, and it works offline.",
+                ul("<strong>Nothing is uploaded.</strong> Files are read and cleaned in your browser. The page’s security policy blocks it from sending your files anywhere, and it works offline.",
                    "<strong>Nothing is re-encoded.</strong> Only the details around the picture or sound change. UnMeta checks the picture data is identical before you download.",
                    "<strong>Nothing is overstated.</strong> UnMeta says what it can’t remove: anything visible or audible, invisible watermarks, and what platforms detect on their own.")),
             sec("How it works",
@@ -739,13 +739,16 @@ PAGES: list[dict] = [
         "kind": "info",
         "nav": "Privacy",
         "title": "Privacy: UnMeta Never Receives Your Files",
-        "description": "UnMeta processes files in your browser and never receives them. No cookies, no analytics, no accounts.",
+        "description": "UnMeta processes files in your browser and never receives them. No cookies, ads or accounts; visits are counted anonymously, without cookies.",
         "h1": "Privacy",
         "lead": "UnMeta never receives your photos, videos or recordings. They are read and cleaned inside your browser and are forgotten when you start over or close the page.",
         "body": [
             sec("What we collect",
                 ul("Your files: nothing. They never leave your device.",
-                   "Cookies, analytics, advertising, tracking: none.",
+                   "Cookies, advertising, tracking across other sites: none.",
+                   "Visit counts: UnMeta uses <a href=\"https://vercel.com/docs/analytics/privacy-policy\" rel=\"noopener\">Vercel Web Analytics</a> "
+                   "to count page views, countries, device types and the site that linked here. It sets no cookies, doesn’t identify you, "
+                   "and never sees your files.",
                    "Accounts: none.",
                    "Server logs: like any website, the host may keep standard access logs (such as IP address and page requested) for security. They never include your files.")),
             sec("Offline copy and links",

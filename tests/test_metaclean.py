@@ -409,7 +409,7 @@ def test_server_requires_csrf_header_and_same_site():
     assert ok.status_code == 200
     csp = ok.headers["Content-Security-Policy"]
     assert "frame-ancestors 'none'" in csp and "'unsafe-inline'" not in csp
-    assert "connect-src 'none'" in csp
+    assert "connect-src https://unmeta.vercel.app/_vercel/insights/;" in csp
 
 
 def test_server_forget_and_safe_zip_names():
@@ -546,7 +546,7 @@ def test_page_is_crawlable_without_javascript_and_has_structured_data():
         assert "video" in text.lower(), route
     assert "/static/engine.worker.js?v=" in html
     # the browser itself blocks the page from uploading anything, on any host (meta tag) and here (header)
-    assert "connect-src 'none'" in html
+    assert "connect-src https://unmeta.vercel.app/_vercel/insights/;" in html
     assert 'id="i-pause"' in html  # icons are inlined; the page makes no fetches
     assert "Upload it and trust the platform" in html and "Upload and hope" not in html
 
@@ -590,7 +590,7 @@ def test_service_worker_caches_only_metaclean_files():
     import json as _j
     assert "share_target" not in _j.loads(c.get("/manifest.webmanifest").data)
     # the page itself still may not connect anywhere
-    assert "connect-src 'none'" in c.get("/").headers["Content-Security-Policy"]
+    assert "connect-src https://unmeta.vercel.app/_vercel/insights/;" in c.get("/").headers["Content-Security-Policy"]
 
 
 def test_hosted_server_accepts_no_uploads_and_sends_hsts(monkeypatch):
@@ -631,7 +631,7 @@ def test_static_export_has_every_route_and_one_policy_per_path(tmp_path):
     assert not any(f.startswith("static/_") for f in files)  # templates stay private
     html = (site / "index.html").read_text()
     assert 'rel="canonical" href="https://metaclean.example/"' in html
-    assert "connect-src 'none'" in html  # meta policy: locked down even where _headers is ignored
+    assert "connect-src https://unmeta.vercel.app/_vercel/insights/;" in html  # meta policy: locked down even where _headers is ignored
     headers = (site / "_headers").read_text()
     star = headers.split("/*\n", 1)[1].split("\n\n")[0]
     assert "Content-Security-Policy" not in star  # never two policies on one path
@@ -994,3 +994,18 @@ def test_app_screens_are_translated_on_every_translated_page():
         assert set(app_en) <= set(data["app"]), slug
         assert set(text_en) <= set(data["text"]), slug
         assert all(data["app"][k] != v for k, v in app_en.items() if len(v) > 20), slug   # sentences really translated
+
+
+def test_visit_counter_only_on_the_live_site(tmp_path):
+    """Vercel Web Analytics loads only on the production address; elsewhere the page has no counter at all."""
+    from metaclean import server
+    tag = '<script defer src="/_vercel/insights/script.js"></script>'
+    server.export(tmp_path / "live", server.VERCEL_URL)
+    server.export(tmp_path / "other", "https://metaclean.example")
+    for page in ["index.html", "privacy/index.html", "pt-br/index.html"]:
+        assert tag in (tmp_path / "live" / page).read_text(), page
+        assert "_vercel" not in (tmp_path / "other" / page).read_text().replace(
+            "connect-src https://unmeta.vercel.app/_vercel/insights/", ""), page
+    # the page may contact exactly one path, on the production address, and the worker nothing
+    assert "connect-src https://unmeta.vercel.app/_vercel/insights/;" in server.PAGE_CSP
+    assert "connect-src 'none'" in server.WORKER_CSP

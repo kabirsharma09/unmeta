@@ -6,7 +6,7 @@ LOCALE = "fr_FR"
 NAME = "Français"
 
 PROMISE = ("UnMeta fonctionne dans votre navigateur : le fichier n’est jamais envoyé, la page est empêchée d’envoyer "
-           "quoi que ce soit, et l’image ou le son lui-même n’est jamais réencodé.")
+           "vos fichiers où que ce soit, et l’image ou le son lui-même n’est jamais réencodé.")
 
 UI = {
     "Questions people ask": "Questions fréquentes",
@@ -99,7 +99,7 @@ UI = {
     "Names and dates": "Noms et dates",
     "Never leaves your browser": "Ne quitte jamais votre navigateur",
     "Never uploaded": "Jamais envoyé",
-    "No account, no ads, no tracking": "Sans compte, sans pub, sans pistage",
+    "No account, no ads, no cookies": "Sans compte, sans pub, sans cookies",
     "No quality loss": "Aucune perte de qualité",
     "No sign-up or limits": "Sans inscription ni limite",
     "None per day. Videos up to 4 GB": "Aucune par jour. Vidéos jusqu’à 4 Go",
@@ -137,11 +137,11 @@ UI = {
     "Skip to content": "Aller au contenu",
     "Start over": "Recommencer",
     "Stays in your browser": "Reste dans votre navigateur",
-    "The free metadata remover that never sees your files. Works offline. No cookies, analytics or accounts.":
-        "L’outil gratuit de suppression des métadonnées qui ne voit jamais vos fichiers. Fonctionne hors ligne. Sans cookies, statistiques ni compte.",
+    "The free metadata remover that never sees your files. Works offline. No cookies, ads or accounts.":
+        "L’outil gratuit de suppression des métadonnées qui ne voit jamais vos fichiers. Fonctionne hors ligne. Sans cookies, publicité ni compte.",
     "Trust their privacy policy": "Faire confiance à leur politique de confidentialité",
-    "Turn off your Wi-Fi now and clean a photo: it still works. After your first visit it even opens offline. The browser also blocks this page from uploading anything.":
-        "Coupez votre Wi-Fi maintenant et nettoyez une photo : ça fonctionne toujours. Après votre première visite, la page s’ouvre même hors ligne. Le navigateur empêche aussi cette page d’envoyer quoi que ce soit.",
+    "Turn off your Wi-Fi now and clean a photo: it still works. After your first visit it even opens offline. The browser also blocks this page from uploading your files.":
+        "Coupez votre Wi-Fi maintenant et nettoyez une photo : ça fonctionne toujours. Après votre première visite, la page s’ouvre même hors ligne. Le navigateur empêche aussi cette page d’envoyer vos fichiers.",
     "UnMeta compared with upload-based removers": "UnMeta comparé aux outils qui envoient vos fichiers",
     "UnMeta home": "Accueil UnMeta",
     "UnMeta in numbers": "UnMeta en chiffres",
@@ -170,7 +170,7 @@ UI = {
     "buy me a coffee": "offrez-moi un café",
     "formats: photos, RAW, video, audio, PDF and Office.": "formats : photos, RAW, vidéo, audio, PDF et Office.",
     "not the details.": "pas les détails.",
-    "of your files sent anywhere. The page is blocked from uploading.": "de vos fichiers envoyé nulle part. La page est empêchée d’envoyer quoi que ce soit.",
+    "of your files sent anywhere. The page is blocked from uploading.": "de vos fichiers envoyé nulle part. La page est empêchée d’envoyer vos fichiers.",
     "or drop or paste photos, videos and documents here": "ou déposez ou collez ici photos, vidéos et documents",
     "picture and sound, byte for byte. Checked on every copy.": "image et son, octet par octet. Vérifié sur chaque copie.",
     "side-by-side with named tools": "comparaison avec des outils nommés",
@@ -198,7 +198,7 @@ PAGES = [
                     "<strong>Étiquettes IA :</strong> Content Credentials (C2PA), types de source IPTC et prompts d’IA. Instagram, LinkedIn et TikTok les lisent.",
                     "<strong>Copies cachées :</strong> les miniatures et la vidéo des photos animées enregistrées dans le fichier peuvent montrer ce que vous avez recadré.")),
             sec("Vérifiez par vous-même", ul(
-                "<strong>Coupez votre Wi-Fi.</strong> Puis nettoyez une photo. Ça fonctionne toujours, car la photo est lue et nettoyée dans votre navigateur. La page n’a pas le droit d’envoyer quoi que ce soit : sa politique de sécurité l’interdit, et votre navigateur l’applique.",
+                "<strong>Coupez votre Wi-Fi.</strong> Puis nettoyez une photo. Ça fonctionne toujours, car la photo est lue et nettoyée dans votre navigateur. La page n’a pas le droit d’envoyer vos fichiers : sa politique de sécurité l’interdit, et votre navigateur l’applique.",
                 "<strong>Comparez l’image.</strong> UnMeta ne modifie que les détails autour de l’image et ne réenregistre jamais l’image elle-même. Les images et le son des vidéos sont copiés directement depuis le fichier d’origine.",
                 "<strong>Regardez dans la copie propre.</strong> Ouvrez-la dans n’importe quel lecteur de métadonnées : les détails ont disparu. UnMeta relit aussi chaque copie depuis zéro et vous signale si quelque chose est resté.")),
             sec("Ce qu’il ne peut pas faire", ul(

@@ -6,7 +6,7 @@ Findings are tagged **Important**, **Nit** or **Pre-existing**.
 | # | Trigger (in the diff) | Check |
 |---|---|---|
 | 1 | Any `innerHTML`, template string or `insertAdjacentHTML` in `app.js` | Every value from a file (names, metadata, notes) goes through `esc()`. No raw file text reaches HTML. |
-| 2 | New network API, URL built from data, `<link>`, `<img src>`, CSS `url()` | Nothing can carry file data off the page. `connect-src 'none'` stays in both the header and the meta tag. |
+| 2 | New network API, URL built from data, `<link>`, `<img src>`, CSS `url()` | Nothing can carry file data off the page. The page's `connect-src` stays limited to `https://unmeta.vercel.app/_vercel/insights/` (anonymous page views) in both the header and the meta tag, and the worker that reads files keeps `connect-src 'none'`. |
 | 3 | `server.py` headers or CSP, `export()`, `_headers` | Page, worker and service worker each have exactly one policy. Static export has a rule for every page. |
 | 4 | `_sw.js` | Caches only same-origin GETs of the app's own files; never `/api/`; handles no POSTs. |
 | 5 | A parser in `engine/src/` reads a length or offset from the file | It is clamped to the data; loops always advance; sizes are capped; a fuzz case exists. |
