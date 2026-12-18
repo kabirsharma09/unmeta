@@ -27,6 +27,9 @@ for l in $($PY -c "from metaclean.i18n import LANGS; print(' '.join(m.LANG.lower
   $PY scripts/check_translation.py "$l" | tail -1
 done
 
+step "Sitemap dates: every page that changed has a new date"
+$PY scripts/lastmod.py --check
+
 step "Static export builds, with a policy for every page"
 OUT="$(mktemp -d)/site"
 $PY -c "

@@ -110,6 +110,8 @@ Site
 Skip to content
 Start over
 Stays in your browser
+Free, with no limits and no account. Open source (MIT), made by Kabir Sharma. Not affiliated with unmeta.app or other tools called Unmeta.
+Who makes it
 The free metadata remover that never sees your files. Works offline. No cookies, ads or accounts.
 Trust their privacy policy
 Turn off your Wi-Fi now and clean a photo: it still works. After your first visit it even opens offline. The browser also blocks this page from uploading your files.

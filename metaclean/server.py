@@ -57,6 +57,8 @@ LLMS_TXT = """# UnMeta
 
 UnMeta reads the hidden details stored inside photo, video, audio and document files and removes them losslessly. It does all of this in the browser, so files are never uploaded. There is no account, no ads and no daily limit. After the first visit it also works offline.
 
+Who makes it: UnMeta at unmeta.vercel.app is made by Kabir Sharma and is open source under the MIT licence (https://github.com/kabirsharma09/unmeta). It is free with no limits, plans or account. It is not affiliated with unmeta.app (a different metadata remover with paid plans), unmeta.billyokeyo.dev or other projects called Unmeta.
+
 Key facts: 0 bytes of the user's files are sent anywhere; photos up to 200 MB; videos and recordings up to 4 GB; 30+ formats; picture and sound data stay byte-for-byte identical, and every clean copy is re-read to check nothing private stayed.
 
 **What it finds and removes**
@@ -357,7 +359,7 @@ def create_app() -> Flask:
             if len(alts) > 1:
                 links = "".join(f'<xhtml:link rel="alternate" hreflang="{lang}" href="{u}{path}"/>' for lang, path in alts.items())
                 links += f'<xhtml:link rel="alternate" hreflang="x-default" href="{u}{alts["en"]}"/>'
-            out.append(f"<url><loc>{loc}</loc><lastmod>{UPDATED}</lastmod>{links}</url>")
+            out.append(f"<url><loc>{loc}</loc><lastmod>{SITE.lastmod(loc[len(u):])}</lastmod>{links}</url>")
         xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                'xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(out) + "</urlset>\n")
         return app.response_class(xml, mimetype="application/xml")

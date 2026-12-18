@@ -1,7 +1,27 @@
-# UnMeta
+# UnMeta — free, open-source metadata remover (unmeta.vercel.app)
 
-See what's hidden in your images, then remove it locally. UnMeta handles EXIF, GPS, maker notes, thumbnails, IPTC, XMP, ICC,
-**C2PA / Content Credentials**, IPTC **DigitalSourceType** and AI-generator prompt chunks (Stable Diffusion, ComfyUI, NovelAI…).
+**[unmeta.vercel.app](https://unmeta.vercel.app)** shows and removes the hidden details inside photos, videos, audio,
+PDFs and Office files — GPS location, phone model and serial numbers, names, dates, and AI labels such as
+**C2PA Content Credentials** and IPTC **DigitalSourceType** (the data Instagram, Facebook, TikTok and LinkedIn read to add
+"AI info" labels). Everything runs inside your browser: files are never uploaded, and picture and sound are not re-encoded.
+
+* **Free, with no limits and no account.** No ads, no daily cap, no paid plan. MIT licence.
+* **Works on phones and computers**, and offline after the first visit.
+* **Checks its own work:** every clean copy is read again to confirm nothing private is left.
+* Made by Kabir Sharma. Not affiliated with unmeta.app or other projects called Unmeta.
+
+| | UnMeta | ExifTool | ExifCleaner |
+|---|---|---|---|
+| How you use it | Website, nothing to install | Command line | Desktop app |
+| Works on a phone | Yes, in the browser | No | No |
+| Photos, video, audio, PDF and Office files | Yes | Yes | Photos, video and PDF |
+| Shows which apps will add an AI label | Yes | No | No |
+| Open source and free | Yes | Yes | Yes |
+
+UnMeta handles EXIF, GPS, maker notes, thumbnails, IPTC, XMP, ICC, C2PA / Content Credentials, IPTC DigitalSourceType and
+AI-generator prompt chunks (Stable Diffusion, ComfyUI, NovelAI…).
+
+## For developers
 
 * Research, feature priorities, stack and wireframes: [docs/RESEARCH_AND_PLAN.md](docs/RESEARCH_AND_PLAN.md)
 * Website: `unmeta serve` · Engine (TypeScript, runs in the browser): [engine/](engine/) · CLI: `metaclean --help`

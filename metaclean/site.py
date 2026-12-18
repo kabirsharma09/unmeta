@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import html as _html
 import json
+from pathlib import Path
 import re
 
 from .pages import BY_SLUG, PAGES, PUBLISHED, UPDATED
@@ -132,11 +133,39 @@ def crumbs_html(page) -> str:
     return f'<nav class="crumbs label" aria-label="Breadcrumb">{sep.join(trail)}</nav>'
 
 
+LASTMOD_FILE = Path(__file__).parent / "lastmod.json"
+_LASTMOD = json.loads(LASTMOD_FILE.read_text()) if LASTMOD_FILE.exists() else {}
+
+
+def lastmod(path: str) -> str:
+    """When this page's own content last changed (scripts/lastmod.py keeps the file current)."""
+    return _LASTMOD.get(path, {}).get("date", UPDATED)
+
+AUTHOR = "Kabir Sharma"
+AUTHOR_URL = "https://github.com/kabirsharma09"
+DISAMBIGUATION = ("The free, open-source UnMeta at unmeta.vercel.app, made by Kabir Sharma. "
+                  "Not affiliated with unmeta.app or other projects called Unmeta.")
+
+
+def identity_nodes(base: str) -> list[dict]:
+    """Who runs the site, so engines can tell this UnMeta from others with the same name."""
+    return [{"@type": "Organization", "@id": f"{base}/#org", "name": SITE_NAME, "url": f"{base}/",
+             "logo": f"{base}/static/icon-512.png", "sameAs": [REPO], "alternateName": "Unmeta",
+             "founder": {"@id": f"{base}/#author"}, "disambiguatingDescription": DISAMBIGUATION},
+            {"@type": "Person", "@id": f"{base}/#author", "name": AUTHOR, "url": AUTHOR_URL, "sameAs": [AUTHOR_URL]}]
+
+
+def with_identity(app_node: dict, base: str) -> dict:
+    """The app node, tied to its address, source code and maker."""
+    return {**app_node, "url": f"{base}/", "sameAs": [REPO], "author": {"@id": f"{base}/#author"},
+            "publisher": {"@id": f"{base}/#org"}, "disambiguatingDescription": DISAMBIGUATION}
+
+
 def jsonld(page, base: str, app_node: dict) -> dict:
     url = f"{base}{page_path(page['slug'])}"
     graph = [
         {"@type": "WebPage", "@id": f"{url}#page", "url": url, "name": re.sub(r"\s*\|\s*UnMeta$", "", page["title"]),
-         "description": page["description"], "inLanguage": "en-GB", "dateModified": UPDATED,
+         "description": page["description"], "inLanguage": "en-GB", "dateModified": lastmod(page_path(page["slug"])),
          "isPartOf": {"@id": f"{base}/#site"}, "breadcrumb": {"@id": f"{url}#crumbs"},
          "about": {"@id": app_node.get("@id", "#app")}, "publisher": {"@id": f"{base}/#org"},
          **({"citation": [{"@type": "CreativeWork", "name": t, "url": u} for t, u in page["sources"]]} if page.get("sources") else {})},
@@ -144,14 +173,13 @@ def jsonld(page, base: str, app_node: dict) -> dict:
             {"@type": "ListItem", "position": 1, "name": "UnMeta", "item": f"{base}/"},
             {"@type": "ListItem", "position": 2, "name": page["nav"], "item": url}]},
         {"@type": "WebSite", "@id": f"{base}/#site", "url": f"{base}/", "name": SITE_NAME, "alternateName": ["Unmeta", "UnMeta metadata remover"], "publisher": {"@id": f"{base}/#org"}},
-        {"@type": "Organization", "@id": f"{base}/#org", "name": SITE_NAME, "url": f"{base}/",
-         "logo": f"{base}/static/icon-512.png", "sameAs": [REPO], "alternateName": "Unmeta"},
-        app_node,
+        *identity_nodes(base),
+        with_identity(app_node, base),
     ]
     if page.get("kind") == "guide":
         graph.append({"@type": "Article", "@id": f"{url}#article", "headline": re.sub("<[^>]+>", "", page["h1"]),
-                      "description": page["description"], "datePublished": PUBLISHED, "dateModified": UPDATED, "inLanguage": "en-GB",
-                      "author": {"@id": f"{base}/#org"}, "publisher": {"@id": f"{base}/#org"}, "mainEntityOfPage": {"@id": f"{url}#page"},
+                      "description": page["description"], "datePublished": PUBLISHED, "dateModified": lastmod(page_path(page["slug"])), "inLanguage": "en-GB",
+                      "author": {"@id": f"{base}/#author"}, "publisher": {"@id": f"{base}/#org"}, "mainEntityOfPage": {"@id": f"{url}#page"},
                       "image": f"{base}/static/og.png"})
     if page.get("faq"):
         graph.append({"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": [
@@ -212,9 +240,8 @@ def home_extras(index_html: str, base: str) -> str:
     ids = {n.get("@id") for n in data["@graph"]}
     if f"{base}/#site" not in ids:
         data["@graph"] += [{"@type": "WebSite", "@id": f"{base}/#site", "url": f"{base}/", "name": SITE_NAME, "alternateName": ["Unmeta", "UnMeta metadata remover"],
-                            "publisher": {"@id": f"{base}/#org"}},
-                           {"@type": "Organization", "@id": f"{base}/#org", "name": SITE_NAME, "url": f"{base}/",
-                            "logo": f"{base}/static/icon-512.png", "sameAs": [REPO], "alternateName": "Unmeta"}]
+                            "publisher": {"@id": f"{base}/#org"}}] + identity_nodes(base)
+    data["@graph"] = [with_identity(n, base) if n.get("@type") == "SoftwareApplication" else n for n in data["@graph"]]
     h = index_html[:m.start(2)] + "\n" + json.dumps(data, indent=2, ensure_ascii=False) + "\n" + index_html[m.end(2):]
     h = h.replace("<!--SHARED-->", shared_html(), 1)
     return h.replace("<!--CRUMBS-->", "").replace("<!--PAGE-BODY-->\n", "").replace("<!--/PAGE-BODY-->\n", "")

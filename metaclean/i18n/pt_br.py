@@ -138,6 +138,9 @@ UI = {
     "Skip to content": "Pular para o conteúdo",
     "Start over": "Recomeçar",
     "Stays in your browser": "Fica no seu navegador",
+    "Free, with no limits and no account. Open source (MIT), made by Kabir Sharma. Not affiliated with unmeta.app or other tools called Unmeta.":
+        "Grátis, sem limites e sem conta. Código aberto (MIT), feito por Kabir Sharma. Sem relação com o unmeta.app nem com outras ferramentas chamadas Unmeta.",
+    "Who makes it": "Quem faz",
     "The free metadata remover that never sees your files. Works offline. No cookies, ads or accounts.":
         "O removedor de metadados grátis que nunca vê seus arquivos. Funciona offline. Sem cookies, anúncios ou contas.",
     "Trust their privacy policy": "Confiar na política de privacidade deles",
