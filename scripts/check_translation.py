@@ -23,9 +23,10 @@ if missing:
     errors.append(f"UI strings missing: {missing}")
 expected = {"", "remove-metadata-from-photos", "remove-location-from-photos", "remove-ai-info-instagram",
             "remove-metadata-from-video", "remove-metadata-from-pdf"}
+OPTIONAL = {"remove-ai-label-tiktok"}   # translated only where the traffic is (Spanish, Portuguese)
 got = {p["key"] for p in mod.PAGES}
-if got != expected:
-    errors.append(f"page keys: missing {expected - got}, unexpected {got - expected}")
+if not expected <= got or got - expected - OPTIONAL:
+    errors.append(f"page keys: missing {expected - got}, unexpected {got - expected - OPTIONAL}")
 prefix = mod.LANG.lower()
 c = create_app().test_client()
 for p in mod.PAGES:

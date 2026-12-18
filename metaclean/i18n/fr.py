@@ -79,6 +79,7 @@ UI = {
     "Hidden thumbnails": "Miniatures cachées",
     "Includes the photos and videos in every folder inside it.": "Inclut les photos et vidéos de tous ses sous-dossiers.",
     "Instagram “AI info”": "« Infos IA » d’Instagram",
+    "AI labels: TikTok, Facebook, LinkedIn": "Étiquettes IA : TikTok, Facebook, LinkedIn",
     "JPG, HEIC, RAW": "JPG, HEIC, RAW",
     "Just check a photo": "Juste vérifier une photo",
     "Keep": "Garder",

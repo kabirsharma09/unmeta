@@ -123,6 +123,12 @@ PAGES: list[dict] = [
                 + "<p><strong>If an image really was made or substantially changed with AI, disclose it.</strong> Meta asks you to label "
                   "photorealistic AI content, and some laws require it. UnMeta is for photos that are yours and real, or for keeping "
                   "your location and device private.</p>"),
+            sec("Posting the same photo elsewhere",
+                "<p>Other apps read the same hidden data, but show it differently. "
+                "<a href=\"/remove-ai-info-facebook/\">Facebook</a> and Threads use the same “AI info” label. "
+                "<a href=\"/remove-ai-label-tiktok/\">TikTok</a> adds an automatic “AI-generated” label. "
+                "<a href=\"/remove-linkedin-content-credentials/\">LinkedIn</a> shows a “CR” icon on any photo with Content Credentials, "
+                "even without AI. One clean copy works for all of them; <a href=\"/remove-ai-label/\">see every app side by side</a>.</p>"),
         ],
         "steps": [("Choose the photo", "Open UnMeta and pick the photo you want to post."),
                   ("See the AI label", "The “AI label” line shows what the hidden data says, such as “Edited with AI”."),
@@ -140,13 +146,13 @@ PAGES: list[dict] = [
             ("Can I remove “AI info” from a post that’s already up?",
              "No. The label is decided when the post is uploaded. Delete the post, clean the original photo with UnMeta, and post the clean copy."),
         ],
-        "related": ["remove-ai-label", "remove-content-credentials", "check-photo-metadata"],
+        "related": ["remove-ai-info-facebook", "remove-ai-label-tiktok", "remove-ai-label"],
     },
     {
         "slug": "remove-ai-label",
-        "nav": "AI labels on Facebook, TikTok, LinkedIn",
-        "title": "Remove AI Labels for Facebook, TikTok, LinkedIn | UnMeta",
-        "description": "Which platforms read AI labels from your files, and how to see and remove that hidden data before you post. Free, lossless, in your browser.",
+        "nav": "AI labels on every app",
+        "title": "AI Labels on Instagram, TikTok, Facebook, LinkedIn | UnMeta",
+        "description": "Which apps read AI labels from your photos and videos, what each one shows, and how to remove that hidden data before you post. Free, lossless.",
         "h1": "See and remove the <mark class=\"swipe\">AI label</mark> data platforms read",
         "lead": "Facebook, Threads, Instagram, TikTok, LinkedIn, Pinterest and YouTube read hidden labels inside photos and videos to decide whether to show an AI badge. UnMeta shows you what your file says and removes it, losslessly.",
         "body": [
@@ -154,11 +160,11 @@ PAGES: list[dict] = [
                 "<p>Platforms mainly read two industry standards: <strong>C2PA Content Credentials</strong> and the "
                 "<strong>IPTC Digital Source Type</strong>. What they show differs:</p>"
                 + table(["Platform", "Reads", "What people may see"], [
-                    ["Facebook, Instagram, Threads", "C2PA, IPTC", "“AI info”"],
-                    ["TikTok", "C2PA", "“AI-generated” label"],
-                    ["LinkedIn", "C2PA", "A “CR” Content Credentials icon with the editing history"],
+                    ["<a href=\"/remove-ai-info-instagram/\">Instagram</a>, <a href=\"/remove-ai-info-facebook/\">Facebook</a>, Threads", "C2PA, IPTC", "“AI info”; only in the menu when the photo was just edited with AI"],
+                    ["<a href=\"/remove-ai-label-tiktok/\">TikTok</a>", "C2PA", "An automatic “AI-generated” label"],
+                    ["<a href=\"/remove-linkedin-content-credentials/\">LinkedIn</a>", "C2PA", "A “CR” icon on any content with Content Credentials, AI or not"],
                     ["Pinterest", "IPTC, C2PA", "“AI modified” label"],
-                    ["YouTube", "C2PA", "“Captured with a camera” for verified real footage"],
+                    ["YouTube", "C2PA, your own disclosure", "May add an AI label when credentials say the whole video is AI; “Captured with a camera” for verified real footage"],
                 ])
                 + "<p>Platforms change these rules often, and most also run their own detection. Treat the table as how they "
                   "worked at the time of writing.</p>"),
@@ -175,10 +181,147 @@ PAGES: list[dict] = [
              "If the label comes from Content Credentials or IPTC data inside the file, removing that data means there is nothing to read. Platforms can still label content through their own detection, invisible watermarks, or your own disclosure."),
             ("Do videos carry AI labels too?",
              "Yes. Video generators and editors can add Content Credentials to MP4 and MOV files. UnMeta removes them from videos up to 4 GB without re-encoding."),
+            ("Which apps read AI labels from my files?",
+             "Instagram, Facebook and Threads read C2PA Content Credentials and the IPTC Digital Source Type. TikTok, LinkedIn and YouTube read C2PA Content Credentials."),
             ("Should I disclose AI content anyway?",
              "Yes, when it’s really made or significantly altered with AI. Most platforms require it for realistic content, and some laws do too. Removing data doesn’t change how something was made."),
         ],
-        "related": ["remove-ai-info-instagram", "remove-content-credentials", "remove-metadata-from-video"],
+        "related": ["remove-ai-info-instagram", "remove-ai-label-tiktok", "remove-ai-info-facebook", "remove-linkedin-content-credentials"],
+    },
+    {
+        "slug": "remove-ai-label-tiktok",
+        "nav": "TikTok “AI-generated” label",
+        "title": "How to Remove the AI-Generated Label on TikTok | UnMeta",
+        "description": "TikTok labels uploads “AI-generated” when they carry Content Credentials. See that hidden data in your photo or video and remove it before posting. Free.",
+        "h1": "Remove the data behind TikTok’s <mark class=\"swipe\">AI-generated</mark> label",
+        "lead": "TikTok automatically labels a video or photo “AI-generated” when the file carries Content Credentials saying AI was used. UnMeta shows you whether your file has them and removes them before you post, without re-encoding a frame.",
+        "body": [
+            sec("Why TikTok labels an upload",
+                "<p><strong>Short answer:</strong> TikTok reads <strong>C2PA Content Credentials</strong>, a signed record that AI tools and "
+                "editing apps attach to images and videos. When it says AI was used, TikTok adds an “AI-generated” label automatically, and "
+                "you can’t remove an automatic label once the post is up.</p>"
+                + ul("Content Credentials are added by tools such as OpenAI’s image and video generators, Adobe Firefly and Photoshop, and some phone editors.",
+                     "TikTok started reading them in May 2024, on images and videos uploaded from other platforms.",
+                     "TikTok also adds its own Content Credentials to content made with its AI effects, so they travel with downloaded copies.",
+                     "Separately, TikTok asks creators to turn on the “AI-generated content” setting for realistic content made or significantly edited with AI.")),
+            sec("What UnMeta removes",
+                ul("C2PA Content Credentials in MP4 and MOV videos and in JPEG, PNG, HEIC and WebP photos",
+                   "IPTC Digital Source Type and XMP editing history, such as <code>trainedAlgorithmicMedia</code>",
+                   "AI prompts and generation settings saved by image tools",
+                   "Location, phone model and serial numbers while it’s there, unless you choose to keep them")
+                + "<p>Videos are cleaned without re-encoding, so the picture, sound and length stay exactly as they were.</p>"
+                + f"<p>{PROMISE}</p>"),
+            sec("What it can’t do",
+                ul("It can’t remove invisible watermarks woven into the picture. TikTok announced in late 2025 that it adds its own invisible watermark to AI content, which only TikTok can read.",
+                   "It can’t stop TikTok labelling a post through its own detection, or the label you add with the “AI-generated content” setting.",
+                   "It can’t change a post that’s already published. Delete it and upload the clean copy instead.")
+                + "<p><strong>If a video or photo is realistic and was made or significantly edited with AI, label it.</strong> TikTok’s rules "
+                  "require it and may remove unlabelled content. UnMeta is for footage that is yours and real, and for keeping your location and device private.</p>"),
+        ],
+        "steps": [("Choose the video or photo", "Open UnMeta and pick the file you want to post. Videos up to 4 GB work."),
+                  ("Read the verdict", "The card says whether TikTok and other apps will likely add an AI label, and why."),
+                  ("Clean it", "Keep “Nothing private” and press Clean. The clean copy is read again to check nothing is left."),
+                  ("Upload the clean copy", "Post the downloaded copy to TikTok, not the original.")],
+        "faq": [
+            ("How do I remove the AI-generated label on TikTok?",
+             "You can’t remove an automatic label from a post that’s already up. Before posting, open the file in UnMeta, check whether it carries Content Credentials, press Clean, and upload the clean copy instead of the original."),
+            ("Why did TikTok label my real video “AI-generated”?",
+             "Usually because an app you edited it with attached Content Credentials saying an AI feature was used. TikTok reads them automatically when you upload."),
+            ("Does removing metadata guarantee there will be no label?",
+             "No. It removes the data TikTok reads from the file. TikTok can still label content through its own detection, its invisible watermark, or the setting you turn on yourself."),
+            ("Do I still have to label AI content on TikTok?",
+             "Yes. TikTok requires creators to label realistic content that was completely generated or significantly edited with AI. Only remove the data from content that is genuinely real."),
+            ("Does it reduce my video’s quality?",
+             "No. UnMeta only changes the metadata, never the frames or the sound, so the clean copy looks and sounds the same as the original."),
+        ],
+        "related": ["remove-ai-label", "remove-metadata-from-video", "remove-ai-info-instagram"],
+    },
+    {
+        "slug": "remove-ai-info-facebook",
+        "nav": "Facebook “AI info”",
+        "title": "How to Remove AI Info on Facebook Before Posting | UnMeta",
+        "description": "Facebook shows “AI info” when a photo or video carries hidden C2PA or IPTC AI data. See it and remove it before you post. Free, in your browser.",
+        "h1": "Remove <mark class=\"swipe\">AI info</mark> from a photo before posting on Facebook",
+        "lead": "Facebook uses the same “AI info” label as Instagram and reads the same hidden data inside your photos and videos. UnMeta shows you what your file says and removes it before you post, without changing a pixel.",
+        "body": [
+            sec("Where Facebook’s label comes from",
+                "<p><strong>Short answer:</strong> Meta reads industry-standard AI signals inside the file, chiefly <strong>C2PA Content "
+                "Credentials</strong> and the <strong>IPTC Digital Source Type</strong>. Editing apps write them when you use a generative "
+                "tool, even for a small fix.</p>"
+                + ul("Meta renamed “Made with AI” to “AI info” in July 2024.",
+                     "Since September 2024, a photo that was only edited with AI shows the label in the post’s menu, while content Meta detects as AI-generated shows it on the post.",
+                     "The rules are shared across Facebook, Instagram and Threads, so a photo cross-posted from Instagram gets the same treatment.")),
+            sec("What UnMeta removes",
+                ul("C2PA Content Credentials and their editing history",
+                   "IPTC Digital Source Type, such as <code>compositeWithTrainedAlgorithmicMedia</code>",
+                   "AI prompts and generation settings",
+                   "Location, phone model and your name while it’s there, unless you choose to keep them")
+                + f"<p>{PROMISE}</p>"),
+            sec("What it can’t do",
+                ul("It can’t remove invisible watermarks such as Meta’s own on Meta AI images, or Google SynthID.",
+                   "It can’t stop Facebook labelling a post through its own detection, or when you add the AI label yourself.",
+                   "It can’t change a post that’s already up. Delete it and post the clean copy.")
+                + "<p><strong>Meta requires you to disclose realistic video or audio made with AI</strong> and may apply penalties if you don’t. "
+                  "Use UnMeta on photos and videos that are yours and real.</p>"),
+        ],
+        "steps": [("Choose the photo or video", "Open UnMeta on your phone or computer and pick the file."),
+                  ("Read the verdict", "The card says whether Facebook and Instagram will likely show “AI info”."),
+                  ("Clean it", "Keep “Nothing private” and press Clean."),
+                  ("Post the clean copy", "Upload the downloaded copy to Facebook, from the app or the website.")],
+        "faq": [
+            ("How do I remove AI info on Facebook?",
+             "Before posting, open the photo in UnMeta, press Clean, and upload the clean copy. You can’t remove the label from a post that’s already published; delete it and post the clean copy instead."),
+            ("Why does Facebook say “AI info” on my photo?",
+             "Usually because an editing app wrote Content Credentials or an IPTC Digital Source Type into the file after you used a generative tool, such as Photoshop’s Remove tool or Google’s Magic Editor."),
+            ("Is Facebook’s label the same as Instagram’s?",
+             "Yes. Both are Meta apps and use the same “AI info” label and the same signals, so the same clean copy works for both."),
+            ("Will this work for Facebook Pages and Reels?",
+             "Yes. The label comes from the file, so cleaning it works the same for a personal profile, a Page or a Reel."),
+        ],
+        "related": ["remove-ai-info-instagram", "remove-ai-label", "remove-content-credentials"],
+    },
+    {
+        "slug": "remove-linkedin-content-credentials",
+        "nav": "LinkedIn “CR” icon",
+        "title": "Remove the LinkedIn CR Content Credentials Icon | UnMeta",
+        "description": "LinkedIn shows a CR icon on any photo or video with C2PA Content Credentials, revealing the app, device and AI use. See and remove them before posting.",
+        "h1": "Remove the <mark class=\"swipe\">Content Credentials</mark> LinkedIn shows on your posts",
+        "lead": "LinkedIn puts a small “CR” icon on any image or video that carries C2PA Content Credentials, even a real photo from a camera. Anyone can tap it to see the app or device used, whether AI was used, and when it was signed. UnMeta removes them before you post.",
+        "body": [
+            sec("What the CR icon shows",
+                "<p><strong>Short answer:</strong> LinkedIn displays Content Credentials on all image and video content that has C2PA "
+                "information attached. Tapping the icon shows:</p>"
+                + ul("whether AI was used to make the content",
+                     "the app or device, such as a camera model or an AI tool",
+                     "the creator and the organisation that issued and signed the credential",
+                     "the date and time it was signed")
+                + "<p>So the icon isn’t only about AI. A headshot from a camera that signs its photos, or a picture exported from Photoshop "
+                  "with Content Credentials turned on, can show it too.</p>"),
+            sec("What UnMeta removes",
+                ul("C2PA Content Credentials from JPEG, PNG, HEIC and WebP photos and MP4 and MOV videos",
+                   "XMP editing history and the creator tool",
+                   "Location, camera serial numbers and your name while it’s there, unless you choose to keep them")
+                + "<p>Want to keep the credentials, for example to prove a photo is authentic? Choose “Everything except AI labels” and "
+                  "UnMeta keeps them while removing your location and device details.</p>"
+                + f"<p>{PROMISE}</p>"),
+            sec("What it can’t do",
+                ul("It can’t remove invisible watermarks woven into the picture.",
+                   "It can’t change a post that’s already up. Delete it and post the clean copy.",
+                   "Removed credentials can’t be added back to that copy. Keep your original if you may need them.")),
+        ],
+        "steps": [("Choose the photo or video", "Open UnMeta and pick the file you want to post."),
+                  ("Read the verdict", "The card says whether LinkedIn will show the icon and what the credentials contain."),
+                  ("Clean it", "Keep “Nothing private” and press Clean."),
+                  ("Post the clean copy", "Upload the downloaded copy to LinkedIn.")],
+        "faq": [
+            ("How do I remove the CR icon from a LinkedIn post?",
+             "Remove the Content Credentials from the file before you post: open it in UnMeta, press Clean, and upload the clean copy. The icon can’t be removed from a post that’s already up."),
+            ("Does the CR icon mean LinkedIn thinks my photo is AI?",
+             "Not necessarily. LinkedIn shows it for any content with C2PA Content Credentials, including real photos from cameras and apps that sign their files. Tap it to see whether AI is mentioned."),
+            ("Should I keep Content Credentials?",
+             "Keep them if you want people to be able to verify where a photo came from. Remove them if you’d rather not show your device, software, name and editing history."),
+        ],
+        "related": ["remove-content-credentials", "remove-ai-label", "remove-metadata-from-photos"],
     },
     {
         "slug": "remove-location-from-photos",
@@ -778,6 +921,8 @@ PAGES: list[dict] = [
 
 # Primary sources for the facts each page states: shown on the page and listed as citations in its structured data.
 SOURCES = {'remove-ai-info-instagram': [('Meta: Our approach to labeling AI-generated content', 'https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/'), ('C2PA technical specifications', 'https://c2pa.org/specifications/'), ('IPTC Digital Source Type vocabulary', 'https://cv.iptc.org/newscodes/digitalsourcetype/')], 'remove-ai-label': [('Meta: Our approach to labeling AI-generated content', 'https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/'), ('C2PA technical specifications', 'https://c2pa.org/specifications/'), ('Content Credentials (Content Authenticity Initiative)', 'https://contentcredentials.org/'), ('IPTC Digital Source Type vocabulary', 'https://cv.iptc.org/newscodes/digitalsourcetype/')], 'remove-content-credentials': [('C2PA technical specifications', 'https://c2pa.org/specifications/'), ('Content Credentials (Content Authenticity Initiative)', 'https://contentcredentials.org/')], 'exif-remover': [('CIPA standards (Exif)', 'https://www.cipa.jp/e/std/std-sec.html'), ('IPTC Photo Metadata Standard', 'https://iptc.org/standards/photo-metadata/iptc-standard/'), ('Exif (Wikipedia)', 'https://en.wikipedia.org/wiki/Exif')], 'remove-metadata-from-photos': [('CIPA standards (Exif)', 'https://www.cipa.jp/e/std/std-sec.html'), ('IPTC Photo Metadata Standard', 'https://iptc.org/standards/photo-metadata/iptc-standard/'), ('C2PA technical specifications', 'https://c2pa.org/specifications/')], 'guides/what-is-exif-data': [('CIPA standards (Exif)', 'https://www.cipa.jp/e/std/std-sec.html'), ('IPTC Photo Metadata Standard', 'https://iptc.org/standards/photo-metadata/iptc-standard/'), ('C2PA technical specifications', 'https://c2pa.org/specifications/'), ('Exif (Wikipedia)', 'https://en.wikipedia.org/wiki/Exif')], 'guides/does-instagram-remove-metadata': [('Meta: Our approach to labeling AI-generated content', 'https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/'), ('C2PA technical specifications', 'https://c2pa.org/specifications/'), ('IPTC Digital Source Type vocabulary', 'https://cv.iptc.org/newscodes/digitalsourcetype/')]}
+SOURCES.update({'remove-ai-label-tiktok': [('TikTok: Partnering with our industry to advance AI transparency', 'https://newsroom.tiktok.com/en-us/partnering-with-our-industry-to-advance-ai-transparency-and-literacy'), ('TikTok Help: About AI-generated content', 'https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content'), ('TikTok: More ways to spot, shape and understand AI content', 'https://newsroom.tiktok.com/more-ways-to-spot-shape-and-understand-ai-content?lang=en'), ('C2PA technical specifications', 'https://c2pa.org/specifications/')], 'remove-ai-info-facebook': [('Meta: Labeling AI-generated images on Facebook, Instagram and Threads', 'https://about.fb.com/news/2024/02/labeling-ai-generated-images-on-facebook-instagram-and-threads/'), ('Meta: Our approach to labeling AI-generated content', 'https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/'), ('C2PA technical specifications', 'https://c2pa.org/specifications/'), ('IPTC Digital Source Type vocabulary', 'https://cv.iptc.org/newscodes/digitalsourcetype/')], 'remove-linkedin-content-credentials': [('LinkedIn Help: Content credentials', 'https://www.linkedin.com/help/linkedin/answer/a6282984'), ('C2PA technical specifications', 'https://c2pa.org/specifications/')]})
+SOURCES['remove-ai-label'] = SOURCES['remove-ai-label'] + [('Meta: Labeling AI-generated images on Facebook, Instagram and Threads', 'https://about.fb.com/news/2024/02/labeling-ai-generated-images-on-facebook-instagram-and-threads/'), ('TikTok: Partnering with our industry to advance AI transparency', 'https://newsroom.tiktok.com/en-us/partnering-with-our-industry-to-advance-ai-transparency-and-literacy'), ('LinkedIn Help: Content credentials', 'https://www.linkedin.com/help/linkedin/answer/a6282984'), ('YouTube Help: Disclosing use of generative AI', 'https://support.google.com/youtube/answer/14328491?hl=en')]
 for _p in PAGES:
     if _p["slug"] in SOURCES:
         _p["sources"] = [list(x) for x in SOURCES[_p["slug"]]]

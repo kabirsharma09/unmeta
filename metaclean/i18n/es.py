@@ -79,6 +79,7 @@ UI = {
     "Hidden thumbnails": "Miniaturas ocultas",
     "Includes the photos and videos in every folder inside it.": "Incluye las fotos y los vídeos de todas sus subcarpetas.",
     "Instagram “AI info”": "“Info de IA” de Instagram",
+    "AI labels: TikTok, Facebook, LinkedIn": "Etiquetas de IA: TikTok, Facebook, LinkedIn",
     "JPG, HEIC, RAW": "JPG, HEIC, RAW",
     "Just check a photo": "Solo revisar una foto",
     "Keep": "Conservar",
@@ -366,7 +367,56 @@ PAGES = [
             ("¿Puedo quitar “Info de IA” de una publicación que ya está subida?",
              "No. La etiqueta se decide cuando se sube la publicación. Borra la publicación, limpia la foto original con UnMeta y publica la copia limpia."),
         ],
-        "related": ["remove-metadata-from-photos", "remove-location-from-photos", "remove-metadata-from-video"],
+        "related": ["remove-ai-label-tiktok", "remove-metadata-from-photos", "remove-metadata-from-video"],
+    },
+    {
+        "key": "remove-ai-label-tiktok",
+        "slug": "es/quitar-etiqueta-ia-tiktok",
+        "nav": "Etiqueta “Generado por IA” de TikTok",
+        "title": "Quitar la etiqueta “Generado por IA” de TikTok | UnMeta",
+        "description": "TikTok etiqueta como generado por IA lo que lleva Content Credentials. Mira esos datos ocultos en tu foto o video y quítalos antes de publicar. Gratis.",
+        "h1": "Quita los datos detrás de la etiqueta <mark class=\"swipe\">generado por IA</mark> de TikTok",
+        "lead": "TikTok etiqueta automáticamente un video o una foto como generado por IA cuando el archivo lleva Content Credentials que dicen que se usó IA. UnMeta te muestra si tu archivo las tiene y las elimina antes de publicar, sin recodificar ni un fotograma.",
+        "body": [
+            sec("Por qué TikTok etiqueta lo que subes",
+                "<p class=\"answer\"><strong>Respuesta corta:</strong> TikTok lee las <strong>Content Credentials de C2PA</strong>, un registro "
+                "firmado que las herramientas de IA y las apps de edición añaden a imágenes y videos. Cuando dicen que se usó IA, TikTok pone "
+                "la etiqueta automáticamente, y una etiqueta automática no se puede quitar una vez publicada.</p>"
+                + ul("Añaden Content Credentials herramientas como los generadores de imagen y video de OpenAI, Adobe Firefly y Photoshop, y algunos editores del móvil.",
+                     "TikTok empezó a leerlas en mayo de 2024, en imágenes y videos subidos desde otras plataformas.",
+                     "TikTok también añade sus propias Content Credentials a lo que se crea con sus efectos de IA.",
+                     "Aparte, TikTok pide activar el ajuste “Contenido generado por IA” en el contenido realista hecho o muy editado con IA.")),
+            sec("Lo que elimina UnMeta",
+                ul("Content Credentials de C2PA en videos MP4 y MOV y en fotos JPEG, PNG, HEIC y WebP",
+                   "IPTC Digital Source Type y el historial de edición XMP, como <code>trainedAlgorithmicMedia</code>",
+                   "Prompts y ajustes de generación guardados por herramientas de imagen",
+                   "Ubicación, modelo del teléfono y números de serie, salvo que elijas conservarlos")
+                + "<p>Los videos se limpian sin recodificar: la imagen, el sonido y la duración quedan exactamente igual.</p>"
+                + f"<p>{PROMISE}</p>"),
+            sec("Lo que no puede hacer",
+                ul("No puede eliminar marcas de agua invisibles integradas en la imagen. TikTok anunció a finales de 2025 que añade su propia marca de agua invisible al contenido de IA, que solo TikTok puede leer.",
+                   "No puede impedir que TikTok etiquete una publicación con su propia detección, ni la etiqueta que pones tú con el ajuste de contenido de IA.",
+                   "No puede cambiar una publicación que ya está subida. Bórrala y sube la copia limpia.")
+                + "<p><strong>Si un video o una foto es realista y se hizo o editó mucho con IA, etiquétalo.</strong> Las normas de TikTok lo exigen "
+                  "y puede eliminar el contenido sin etiquetar. UnMeta es para contenido tuyo y real, y para mantener privados tu ubicación y tu dispositivo.</p>"),
+        ],
+        "steps": [("Elige el video o la foto", "Abre UnMeta y selecciona el archivo que quieres publicar. Funcionan videos de hasta 4 GB."),
+                  ("Lee el veredicto", "La tarjeta dice si TikTok y otras apps probablemente añadirán una etiqueta de IA, y por qué."),
+                  ("Límpialo", "Deja “Nada privado” y pulsa Limpiar. La copia limpia se vuelve a leer para comprobar que no queda nada."),
+                  ("Sube la copia limpia", "Publica en TikTok la copia descargada, no el original.")],
+        "faq": [
+            ("¿Cómo quito la etiqueta de generado por IA en TikTok?",
+             "No se puede quitar una etiqueta automática de una publicación ya subida. Antes de publicar, abre el archivo en UnMeta, comprueba si lleva Content Credentials, pulsa Limpiar y sube la copia limpia en lugar del original."),
+            ("¿Por qué TikTok marcó como IA mi video real?",
+             "Normalmente porque una app con la que lo editaste añadió Content Credentials diciendo que se usó una función de IA. TikTok las lee automáticamente al subirlo."),
+            ("¿Quitar los metadatos garantiza que no habrá etiqueta?",
+             "No. Elimina los datos que TikTok lee del archivo. TikTok aún puede etiquetar el contenido con su propia detección, su marca de agua invisible o el ajuste que actives tú."),
+            ("¿Tengo que etiquetar igualmente el contenido de IA en TikTok?",
+             "Sí. TikTok exige etiquetar el contenido realista generado por completo o muy editado con IA. Quita los datos solo de contenido que sea realmente real."),
+            ("¿Baja la calidad de mi video?",
+             "No. UnMeta solo cambia los metadatos, nunca los fotogramas ni el sonido, así que la copia limpia se ve y se oye igual que el original."),
+        ],
+        "related": ["remove-ai-info-instagram", "remove-metadata-from-video", "remove-metadata-from-photos"],
     },
     {
         "key": "remove-metadata-from-video",

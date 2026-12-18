@@ -79,6 +79,7 @@ UI = {
     "Hidden thumbnails": "छिपे थंबनेल",
     "Includes the photos and videos in every folder inside it.": "इसके अंदर के हर फ़ोल्डर की फ़ोटो और वीडियो भी शामिल हैं।",
     "Instagram “AI info”": "Instagram “AI info”",
+    "AI labels: TikTok, Facebook, LinkedIn": "AI लेबल: TikTok, Facebook, LinkedIn",
     "JPG, HEIC, RAW": "JPG, HEIC, RAW",
     "Just check a photo": "सिर्फ़ फ़ोटो जाँचें",
     "Keep": "रखें",

@@ -79,6 +79,7 @@ UI = {
     "Hidden thumbnails": "Miniaturas ocultas",
     "Includes the photos and videos in every folder inside it.": "Inclui as fotos e vídeos de todas as pastas dentro dela.",
     "Instagram “AI info”": "Instagram “Informações de IA”",
+    "AI labels: TikTok, Facebook, LinkedIn": "Rótulos de IA: TikTok, Facebook, LinkedIn",
     "JPG, HEIC, RAW": "JPG, HEIC, RAW",
     "Just check a photo": "Só verificar uma foto",
     "Keep": "Manter",
@@ -370,7 +371,56 @@ PAGES = [
             ("Posso remover “Informações de IA” de um post que já está no ar?",
              "Não. O rótulo é decidido quando o post é enviado. Apague o post, limpe a foto original com o UnMeta e poste a cópia limpa."),
         ],
-        "related": ["remove-metadata-from-photos", "remove-location-from-photos", ""],
+        "related": ["remove-ai-label-tiktok", "remove-metadata-from-photos", "remove-metadata-from-video"],
+    },
+    {
+        "key": "remove-ai-label-tiktok",
+        "slug": "pt-br/remover-rotulo-ia-tiktok",
+        "nav": "Rótulo “Gerado por IA” do TikTok",
+        "title": "Remover o Rótulo “Gerado por IA” do TikTok | UnMeta",
+        "description": "O TikTok rotula como gerado por IA o que tem Content Credentials. Veja esses dados ocultos na foto ou no vídeo e remova antes de postar. Grátis.",
+        "h1": "Remova os dados por trás do rótulo <mark class=\"swipe\">gerado por IA</mark> do TikTok",
+        "lead": "O TikTok rotula automaticamente um vídeo ou uma foto como gerado por IA quando o arquivo tem Content Credentials dizendo que houve uso de IA. O UnMeta mostra se o seu arquivo tem esses dados e os remove antes de postar, sem recodificar nenhum quadro.",
+        "body": [
+            sec("Por que o TikTok rotula o que você posta",
+                "<p class=\"answer\"><strong>Resposta curta:</strong> o TikTok lê as <strong>Content Credentials do C2PA</strong>, um registro "
+                "assinado que ferramentas de IA e apps de edição colocam em imagens e vídeos. Quando elas dizem que houve uso de IA, o TikTok "
+                "coloca o rótulo automaticamente, e um rótulo automático não pode ser removido depois que o post está no ar.</p>"
+                + ul("Ferramentas como os geradores de imagem e vídeo da OpenAI, o Adobe Firefly, o Photoshop e alguns editores de celular adicionam Content Credentials.",
+                     "O TikTok começou a ler esses dados em maio de 2024, em imagens e vídeos enviados de outras plataformas.",
+                     "O TikTok também adiciona as próprias Content Credentials ao que é criado com os efeitos de IA dele.",
+                     "Além disso, o TikTok pede para ativar a opção “Conteúdo gerado por IA” em conteúdo realista feito ou muito editado com IA.")),
+            sec("O que o UnMeta remove",
+                ul("Content Credentials do C2PA em vídeos MP4 e MOV e em fotos JPEG, PNG, HEIC e WebP",
+                   "IPTC Digital Source Type e o histórico de edição XMP, como <code>trainedAlgorithmicMedia</code>",
+                   "Prompts e configurações de geração salvos por ferramentas de imagem",
+                   "Localização, modelo do celular e números de série, a menos que você escolha mantê-los")
+                + "<p>Os vídeos são limpos sem recodificar: imagem, som e duração ficam exatamente iguais.</p>"
+                + f"<p>{PROMISE}</p>"),
+            sec("O que ele não pode fazer",
+                ul("Não pode remover marcas d'água invisíveis embutidas na imagem. O TikTok anunciou no fim de 2025 que adiciona a própria marca d'água invisível ao conteúdo de IA, que só o TikTok consegue ler.",
+                   "Não pode impedir que o TikTok rotule um post pela própria detecção, nem o rótulo que você mesmo ativa.",
+                   "Não pode mudar um post que já está no ar. Apague e poste a cópia limpa.")
+                + "<p><strong>Se um vídeo ou uma foto é realista e foi feito ou muito editado com IA, rotule.</strong> As regras do TikTok exigem isso "
+                  "e conteúdo sem rótulo pode ser removido. O UnMeta é para conteúdo seu e real, e para manter sua localização e seu aparelho privados.</p>"),
+        ],
+        "steps": [("Escolha o vídeo ou a foto", "Abra o UnMeta e selecione o arquivo que você quer postar. Vídeos de até 4 GB funcionam."),
+                  ("Leia o veredito", "O cartão diz se o TikTok e outros apps provavelmente vão adicionar um rótulo de IA, e por quê."),
+                  ("Limpe", "Deixe “Nada privado” e toque em Limpar. A cópia limpa é lida de novo para confirmar que não sobrou nada."),
+                  ("Poste a cópia limpa", "Envie ao TikTok a cópia baixada, não o original.")],
+        "faq": [
+            ("Como tirar o rótulo de gerado por IA no TikTok?",
+             "Não dá para tirar um rótulo automático de um post que já está no ar. Antes de postar, abra o arquivo no UnMeta, veja se ele tem Content Credentials, toque em Limpar e poste a cópia limpa no lugar do original."),
+            ("Por que o TikTok marcou meu vídeo real como IA?",
+             "Normalmente porque um app que você usou para editar adicionou Content Credentials dizendo que uma função de IA foi usada. O TikTok lê esses dados automaticamente no envio."),
+            ("Remover os metadados garante que não haverá rótulo?",
+             "Não. Remove os dados que o TikTok lê do arquivo. O TikTok ainda pode rotular pela própria detecção, pela marca d'água invisível ou pela opção que você ativar."),
+            ("Ainda preciso rotular conteúdo de IA no TikTok?",
+             "Sim. O TikTok exige rótulo em conteúdo realista totalmente gerado ou muito editado com IA. Remova os dados só de conteúdo que seja realmente real."),
+            ("A qualidade do vídeo cai?",
+             "Não. O UnMeta só muda os metadados, nunca os quadros nem o som, então a cópia limpa fica igual ao original."),
+        ],
+        "related": ["remove-ai-info-instagram", "remove-metadata-from-video", "remove-metadata-from-photos"],
     },
     {
         "key": "remove-metadata-from-video",

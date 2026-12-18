@@ -140,6 +140,32 @@ for (const [name, make] of [["iPhone MOV", () => iphoneMov().file], ["Android MP
   });
 }
 
+/** An AI-made MP4 laid out like Sora's or Firefly's output: no XMP, only Content Credentials whose actions name the
+ * IPTC "trainedAlgorithmicMedia" source type. This is what makes TikTok, YouTube and Meta label a video "AI-generated". */
+function aiMp4() {
+  const t = secs1904("2026-05-01T10:00:00Z");
+  const moov = box("moov", full("mvhd", be32(t), be32(t), be32(600), be32(6000), new Array(80).fill(0)));
+  const manifest = "jumb....c2pa....claim_generator\x6aOpenAI-API....c2pa.actions....action\x6cc2pa.created" +
+    "....digitalSourceType\x78\x46http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia";
+  return u8(box("ftyp", "isom", [0, 0, 2, 0], "isom"), moov, box("uuid", C2PA_UUID, manifest), box("mdat", FRAMES));
+}
+
+test("AI video: Content Credentials alone are read as AI-generated, and cleaning removes them", async () => {
+  const file = aiMp4();
+  const inv = await inspectMedia(bytesSource(file), "sora.mp4");
+  assert.deepEqual(inv.errors, []);
+  const sig = toReport(inv).ai_signals;
+  assert.equal(sig.length, 1);
+  assert.equal(sig[0].signal, "C2PA / Content Credentials");
+  assert.equal(sig[0].verdict, "AI-generated");
+  const r = await cleanMedia(bytesSource(file), "sora.mp4", PRESETS.everything.options);
+  const out = assemble(file, r.parts);
+  assert.ok(r.verified);
+  assert.ok(contains(out, FRAMES), "frames untouched");
+  assert.ok(!has(out, "trainedAlgorithmicMedia") && !has(out, "OpenAI-API"));
+  assert.deepEqual(toReport(await inspectMedia(bytesSource(out), "sora.mp4")).ai_signals, []);
+});
+
 test("video: 'Camera settings' keeps the phone model but not the location or serial number", async () => {
   const { file } = iphoneMov();
   const r = await cleanMedia(bytesSource(file), "IMG_0001.MOV", PRESETS.camera.options);

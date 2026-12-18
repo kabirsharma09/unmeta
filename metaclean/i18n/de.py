@@ -79,6 +79,7 @@ UI = {
     "Hidden thumbnails": "Versteckte Vorschaubilder",
     "Includes the photos and videos in every folder inside it.": "Inklusive der Fotos und Videos in allen Unterordnern.",
     "Instagram “AI info”": "Instagram „KI-Info“",
+    "AI labels: TikTok, Facebook, LinkedIn": "KI-Labels: TikTok, Facebook, LinkedIn",
     "JPG, HEIC, RAW": "JPG, HEIC, RAW",
     "Just check a photo": "Foto nur prüfen",
     "Keep": "Behalten",
