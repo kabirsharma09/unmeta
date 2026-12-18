@@ -2,13 +2,13 @@
   "name": "unmeta-engine",
   "version": "1.0.0",
   "dependencies": {
-    "pako": "^2.2.0"
+    "pako": "^3.0.3"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
-    "@types/pako": "^2.0.4",
-    "esbuild": "^0.25.12",
-    "typescript": "~6.0.3"
+    "@types/node": "^26.6.12",
+    "@types/pako": "^3.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "~7.0.2"
   },
   "scripts": {
     "test": "node --test test/*.test.ts",
