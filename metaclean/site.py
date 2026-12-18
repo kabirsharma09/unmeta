@@ -27,15 +27,18 @@ def page_links_translated(mod) -> str:
     info = [p for p in PAGES if p.get("kind") == "info"]
     about = "".join(f'<li><a href="{page_path(p["slug"])}" lang="en">{t(p["nav"])}</a></li>' for p in info)
     about += (f'<li><a href="{REPO}" rel="noopener noreferrer" lang="en">' + t("Source code") + '</a></li>'
-              '<li><a href="/llms.txt" lang="en">' + t("For AI assistants") + '</a></li>'
-              f'<li><button class="text-btn" type="button" data-open-about>{t("What UnMeta can and can\'t do")}</button></li>')
+              '<li><a href="/llms.txt" lang="en">' + t("For AI assistants") + '</a></li>')
     return (f'<div class="foot-col"><p class="label">{t("Remove")}</p><ul>{own}</ul></div>'
             f'<div class="foot-col"><p class="label">UnMeta</p><ul>{about}</ul></div>')
 
 
 def page_links() -> str:
     """Footer: every page, grouped, so each one is linked from everywhere (crawlers follow these)."""
-    groups = [("Remove", [p for p in PAGES if p.get("kind", "tool") == "tool"]),
+    tools = [p for p in PAGES if p.get("kind", "tool") == "tool"]
+    ai = {"remove-ai-label", "remove-ai-info-instagram", "remove-ai-label-tiktok", "remove-ai-info-facebook",
+          "remove-linkedin-content-credentials", "remove-content-credentials"}
+    groups = [("Remove", [p for p in tools if p["slug"] not in ai]),
+              ("AI labels", [p for p in tools if p["slug"] in ai]),
               ("Guides", [p for p in PAGES if p.get("kind") == "guide"]),
               ("UnMeta", [p for p in PAGES if p.get("kind") == "info"])]
     out = []
@@ -43,8 +46,7 @@ def page_links() -> str:
         links = "".join(f'<li><a href="{page_path(p["slug"])}">{_html.escape(p["nav"])}</a></li>' for p in items)
         if title == "UnMeta":
             links += (f'<li><a href="{REPO}" rel="noopener noreferrer">Source code</a></li>'
-                      '<li><a href="/llms.txt">For AI assistants</a></li>'
-                      '<li><button class="text-btn" type="button" data-open-about>What UnMeta can and can\'t do</button></li>')
+                      '<li><a href="/llms.txt">For AI assistants</a></li>')
         out.append(f'<div class="foot-col"><p class="label">{title}</p><ul>{links}</ul></div>')
     return "".join(out)
 

@@ -264,11 +264,11 @@ body[data-activity="error"] .bar .mark { animation: m-shake 420ms var(--ease-in-
 .foot { border-top: 1px solid var(--ink); }
 .foot-inner { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-4) var(--space-8);
   padding-block: var(--space-8) calc(var(--space-8) + env(safe-area-inset-bottom)); }
-.foot-brand { display: grid; gap: 6px; align-content: start; font-size: 14px; }
+.foot-brand { display: grid; gap: 8px; align-content: start; font-size: 14px; max-width: 30ch; }
 .foot-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--space-6); font-size: 14px; }
 .foot-nav a { color: var(--ink-2); text-decoration: none; }
 .foot-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-.foot-support { grid-column: 2; font-size: 14px; }
+.foot-support { font-size: 14px; margin-top: var(--space-2); }
 .coffee-link { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 500; text-decoration: underline;
   text-decoration-color: var(--highlight); text-decoration-thickness: 3px; text-underline-offset: 3px; }
 .coffee-link:hover { background: var(--highlight); color: var(--on-highlight); }
@@ -958,3 +958,13 @@ body[data-screen="list"] .menu.langs { display: none !important; }
 .aiv-warn .ic, .aiv-kept .ic, .aiv-left .ic { color: var(--alert); }
 .aiv-removed { border-left: 3px solid var(--ink); }
 .aiv-none { background: none; padding: 0; color: var(--ink-2); font-size: 13px; }
+
+/* footer: four even columns, then languages and who makes it along the bottom */
+.foot-id { grid-column: 1 / -1; order: 11; margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.about-more { display: block; margin: var(--space-2) 0 var(--space-4); text-align: center; font-size: 14px; color: var(--ink);
+  text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 960px) { .foot-brand { max-width: none; } }
+@media (max-width: 640px) {
+  .foot-nav { grid-template-columns: 1fr 1fr; gap: var(--space-6) var(--space-4); }
+  .foot-col a { font-size: 13.5px; }
+}

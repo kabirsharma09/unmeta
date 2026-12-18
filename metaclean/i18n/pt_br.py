@@ -73,6 +73,7 @@ UI = {
     "Free, no ads": "Grátis, sem anúncios",
     "Free, private and lossless. Try it with your next photo, video or document.":
         "Grátis, privado e sem perda de qualidade. Experimente com sua próxima foto, vídeo ou documento.",
+    "More about UnMeta": "Mais sobre o UnMeta",
     "Got it": "Entendi",
     "Guides": "Guias",
     "HEIC metadata": "Metadados HEIC",
