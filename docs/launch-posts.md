@@ -95,6 +95,48 @@ you to label it.
 
 ---
 
+## Portuguese: Brazilian communities (creator, video-editing and photography groups)
+
+Brazil is the largest search audience (Search Console, Dec 2026). Read each group's rules first; many allow tools
+only in a weekly thread.
+
+**Título:** Por que sua foto real ganha “Informações de IA” no Instagram (e como ver os dados que causam isso)
+
+**Texto:**
+Se o Instagram marca uma foto real com “Informações de IA”, quase sempre é porque um app de edição gravou dados
+ocultos no arquivo quando você usou uma ferramenta de IA, mesmo um retoque pequeno: a borracha do Photoshop, o
+Preenchimento Generativo, o Magic Editor do Google, as edições do Galaxy AI. O Instagram lê duas coisas: os
+Content Credentials (C2PA) e o “Digital Source Type” do IPTC.
+
+Fiz uma ferramenta grátis que mostra esses dados em linguagem simples e remove (no navegador, sem enviar o arquivo,
+sem perder qualidade). Também tira localização, modelo do celular e data de fotos e vídeos de até 4 GB:
+https://unmeta.vercel.app/pt-br/remover-informacoes-de-ia-instagram/
+
+Só faça isso com fotos que são suas e reais: se a imagem foi feita com IA de verdade, a Meta pede que você informe.
+
+---
+
+## Spanish: Latin American communities (Mexico, Argentina, Colombia; creator and photography groups)
+
+Mexico, Argentina and Colombia send more visitors than the US (Vercel Web Analytics, Dec 2026). Check each group's
+rules first.
+
+**Título:** Por qué Instagram pone “Información de IA” en tu foto real (y cómo ver los datos que lo provocan)
+
+**Texto:**
+Si Instagram marca una foto real con “Información de IA”, casi siempre es porque una app de edición guardó datos
+ocultos en el archivo al usar una herramienta de IA, aunque sea un retoque pequeño: el borrador de Photoshop, el
+Relleno generativo, el Magic Editor de Google, las ediciones de Galaxy AI. Instagram lee dos cosas: las
+Content Credentials (C2PA) y el “Digital Source Type” de IPTC.
+
+Hice una herramienta gratis que muestra esos datos en palabras sencillas y los elimina (en el navegador, sin subir
+el archivo, sin perder calidad). También quita la ubicación, el modelo del teléfono y la fecha de fotos y vídeos:
+https://unmeta.vercel.app/es/quitar-info-de-ia-instagram/
+
+Hazlo solo con fotos que sean tuyas y reales: si una imagen se hizo de verdad con IA, Meta pide que lo indiques.
+
+---
+
 ## Product Hunt
 
 **Name:** UnMeta

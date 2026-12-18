@@ -6,7 +6,7 @@ the FAQ and the structured data all come from here, so the visible FAQ and the F
 """
 from __future__ import annotations
 
-UPDATED = "2026-12-12"
+UPDATED = "2026-12-18"
 PUBLISHED = "2026-11-17"   # when the site launched; guides carry it as datePublished
 
 # The short promise repeated on every page, so each one can be read on its own.
@@ -679,8 +679,8 @@ PAGES: list[dict] = [
         "slug": "guides/what-is-exif-data",
         "kind": "guide",
         "nav": "What is EXIF data?",
-        "title": "What Is EXIF Data? What It Reveals and How to Remove It",
-        "description": "EXIF data is information a camera or phone saves inside a photo: device, settings, date and often GPS location. What it shows, and how to see and remove it.",
+        "title": "What Is EXIF Data? How to View and Remove It",
+        "description": "EXIF data is information a camera or phone saves inside a photo: device, settings, date and often GPS location. How to view it on any device, and remove it.",
         "h1": "What is <mark class=\"swipe\">EXIF data</mark>?",
         "lead": "EXIF (Exchangeable Image File Format) is the standard cameras and phones use to save details inside a photo: the device, its settings, the date and time, and often the exact location.",
         "body": [
@@ -701,8 +701,24 @@ PAGES: list[dict] = [
                    "<strong>IPTC:</strong> captions, credits, keywords and the Digital Source Type that marks AI images.",
                    "<strong>C2PA Content Credentials:</strong> a signed record of how the image was made and edited.")
                 + "<p>UnMeta reads all four, shows them in plain words, and removes them without touching the picture.</p>"),
+            sec("How to view EXIF data on any device",
+                ul("<strong>iPhone and iPad:</strong> open the photo in Photos and swipe up, or tap the ⓘ button. You see the camera, lens, settings and, if saved, a map of the location.",
+                   "<strong>Android:</strong> open the photo in Google Photos and swipe up, or tap ⋮ then Details. You see the device, date and location.",
+                   "<strong>Windows:</strong> right-click the file, choose Properties, then the Details tab. Camera, date and GPS fields are listed there.",
+                   "<strong>Mac:</strong> open the photo in Preview, choose Tools, then Show Inspector, click the ⓘ tab, then EXIF. A GPS tab appears when there is a location.",
+                   "<strong>Any device, every field:</strong> open the photo in UnMeta. It explains what matters in plain words, and “All details” lists every EXIF, XMP, IPTC and C2PA field, without uploading the photo.")),
+            sec("How to remove EXIF data",
+                "<p>Built-in options remove only part of it. On iPhone, tap Options when sharing and turn off Location; on Windows, Properties, Details, "
+                "“Remove Properties and Personal Information” removes some fields. Neither removes everything, and neither touches XMP, IPTC or AI labels.</p>"
+                "<p>To remove all of it, open the photo in UnMeta, check what it found, and press Clean. The picture is copied exactly, "
+                "so the quality is unchanged, and the clean copy is checked again before you download it.</p>"),
         ],
+        "steps": [("Open the photo", "Choose the photo in UnMeta, on your phone or computer."),
+                  ("Read its EXIF data", "Location, device, dates and labels are shown in plain words; “All details” lists every field."),
+                  ("Remove it", "Press Clean and download the copy. The picture itself is never re-saved.")],
         "faq": [
+            ("Is EXIF data dangerous?",
+             "It can be. The GPS fields can show where you live or where you were, and the serial number can link photos you shared in different places. Many photos taken on phones carry both."),
             ("How do I see the EXIF data of a photo?",
              "Open the photo in UnMeta. It lists the details that matter in plain words, and “All details” shows every field, all without uploading the photo."),
             ("Do screenshots have EXIF data?",

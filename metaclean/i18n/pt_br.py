@@ -235,8 +235,8 @@ PAGES = [
         "slug": "pt-br/remover-metadados-de-fotos",
         "nav": "Remover metadados de fotos",
         "title": "Remover Metadados de Fotos Online, Grátis | UnMeta",
-        "description": "Remova EXIF, localização GPS, dados da câmera e rótulos de IA de fotos JPEG, HEIC, PNG e RAW no navegador. Sem upload, sem cadastro, sem perda de qualidade.",
-        "h1": "Remova os <mark class=\"swipe\">metadados</mark> das fotos sem fazer upload",
+        "description": "Removedor de metadados de fotos e imagens: tire EXIF, localização, dados da câmera e rótulos de IA de JPEG, HEIC, PNG e RAW. Grátis, sem upload, sem perdas.",
+        "h1": "Remova os <mark class=\"swipe\">metadados</mark> de fotos e imagens sem fazer upload",
         "lead": "Escolha uma foto e o UnMeta lista o que ela entrega: onde foi tirada, o celular e o número de série dele, seu nome, a data e qualquer rótulo de IA. Depois remove esses detalhes no seu navegador e deixa a imagem exatamente como estava.",
         "body": [
             sec("O que os metadados de uma foto dizem sobre você",
@@ -270,6 +270,8 @@ PAGES = [
                   ("Veja o que elas revelam", "Cada foto lista a localização, o aparelho, o nome, as datas e os rótulos de IA em palavras simples."),
                   ("Limpe e baixe", "Toque em Limpar. Cada cópia é lida de novo para conferir que nada privado ficou, e então você a baixa.")],
         "faq": [
+            ("Como tirar os metadados de uma imagem no celular?",
+             "Abra esta página no navegador do celular (Safari no iPhone, Chrome no Android), toque em Escolher arquivos, selecione a imagem na galeria e toque em Limpar. A cópia limpa fica nos seus downloads, com a mesma qualidade."),
             ("Como remover os metadados de uma foto de graça?",
              "Abra o UnMeta, escolha a foto e toque em Limpar. Ele roda no seu navegador, então é grátis e sem cadastro, e a foto nunca é enviada."),
             ("Remover metadados reduz a qualidade da foto?",
@@ -322,9 +324,9 @@ PAGES = [
         "key": "remove-ai-info-instagram",
         "slug": "pt-br/remover-informacoes-de-ia-instagram",
         "nav": "Instagram “Informações de IA”",
-        "title": "Remover o Rótulo “Informações de IA” do Instagram",
-        "description": "Foto real com “Informações de IA” no Instagram? Costuma ser Content Credentials ou dados IPTC de um app de edição. Remova no navegador, sem perdas.",
-        "h1": "Remova os dados por trás do rótulo <mark class=\"swipe\">Informações de IA</mark> do Instagram",
+        "title": "Remover Metadados de IA da Foto Antes de Postar",
+        "description": "Tire os metadados de IA da foto antes de postar: Content Credentials e dados IPTC que fazem o Instagram mostrar “Informações de IA”. Grátis, no navegador.",
+        "h1": "Remova os <mark class=\"swipe\">metadados de IA</mark> da foto antes de postar no Instagram",
         "lead": "O Instagram adiciona “Informações de IA” quando os detalhes ocultos de uma foto dizem que uma ferramenta de IA mexeu nela, mesmo um retoque de um clique no Photoshop ou no Magic Editor. O UnMeta mostra esses detalhes e os remove antes de você postar, sem mudar um pixel.",
         "body": [
             sec("Por que uma foto real recebe o rótulo",
@@ -357,6 +359,8 @@ PAGES = [
                   ("Limpe", "Deixe “Nada privado” e toque em Limpar. A cópia é conferida de novo depois."),
                   ("Poste a cópia limpa", "Envie para o Instagram a cópia baixada, não a original.")],
         "faq": [
+            ("Como tirar os metadados de IA de uma foto?",
+             "Abra o UnMeta, escolha a foto, confira a linha “Rótulo de IA”, toque em Limpar e poste a cópia baixada, não o original. Isso remove os Content Credentials (C2PA) e o Digital Source Type do IPTC, que são os metadados de IA que o Instagram lê. É grátis e a foto não sai do seu celular."),
             ("Isso vai impedir o Instagram de mostrar “Informações de IA”?",
              "Se o rótulo veio dos detalhes ocultos da foto, removê-los deixa o Instagram sem nada para ler. O Instagram ainda pode adicionar o rótulo pela própria detecção, por marcas d'água invisíveis ou se você mesmo escolher rotular o post."),
             ("Por que o Instagram mostra “Informações de IA” numa foto que eu tirei?",
