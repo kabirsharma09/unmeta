@@ -955,7 +955,7 @@ def test_translated_pages_have_no_english_left():
     c = create_app().test_client()
 
     def texts(h):
-        body = _re.sub(r"<script.*?</script>|<svg.*?</svg>", "", h.split("</head>", 1)[1], flags=_re.S)
+        body = _re.sub(r"<script\b.*?</script\s*>|<svg\b.*?</svg\s*>", "", h.split("</head>", 1)[1], flags=_re.S | _re.I)
         out = {" ".join(t.split()) for t in _re.findall(r">([^<>]+)<", body)}
         out |= set(_re.findall(r'(?:aria-label|data-play|data-pause)="([^"]+)"', body))
         return {_h.unescape(t) for t in out if t.strip()}

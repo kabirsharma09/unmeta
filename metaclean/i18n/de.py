@@ -584,6 +584,10 @@ APP = {
     "skipped.many": "Du kannst bis zu {max} Dateien auf einmal hinzufügen.",
     "skipped.type.one": "1 Datei ist kein Foto, Video, keine Aufnahme und kein Dokument, das UnMeta lesen kann, und wurde übersprungen.",
     "skipped.type.other": "{n} Dateien sind keine Fotos, Videos, Aufnahmen oder Dokumente, die UnMeta lesen kann, und wurden übersprungen.",
+    "support.ask": "Wenn es dir eine Sorge erspart hat, hilft ein Kaffee, dass es so bleibt.",
+    "support.button": "Spendier mir einen Kaffee",
+    "support.free": "UnMeta ist kostenlos, ohne Werbung und ohne Cookies.",
+    "support.newTab": "(öffnet in neuem Tab)",
 }
 
 TEXT = {

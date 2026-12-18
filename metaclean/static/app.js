@@ -187,9 +187,22 @@ const EN = /*EN-START*/{
  "skipped.limits": "Photos can be up to 200 MB, videos and audio up to 4 GB.",
  "skipped.many": "You can add up to {max} files at a time.",
  "skipped.type.one": "1 file isn't a photo, video, recording or document UnMeta can read, and was skipped.",
- "skipped.type.other": "{n} files aren't photos, videos, recordings or documents UnMeta can read, and were skipped."
+ "skipped.type.other": "{n} files aren't photos, videos, recordings or documents UnMeta can read, and were skipped.",
+ "support.ask": "If it saved you some worry, a coffee keeps it that way.",
+ "support.button": "Buy me a coffee",
+ "support.free": "UnMeta is free, with no ads or cookies.",
+ "support.newTab": "(opens in a new tab)"
 }/*EN-END*/;
-const L10N = (() => { try { return JSON.parse(document.getElementById("l10n")?.textContent || "{}"); } catch { return {}; } })();
+// Interface wording is plain text that goes into markup, so a translation carrying markup characters is ignored and the
+// English wording is used instead (defence in depth: the table is written by UnMeta's own server, never by a visitor).
+const L10N = (() => {
+  try {
+    const d = JSON.parse(document.getElementById("l10n")?.textContent || "{}");
+    const app = {};
+    for (const [k, v] of Object.entries(d.app || {})) if (typeof v === "string" && !/[<>"]/.test(v)) app[k] = v;
+    return { app, text: d.text || {} };
+  } catch { return {}; }
+})();
 const t = (key, vars = {}) => String(L10N.app?.[key] ?? EN[key] ?? key).replace(/\{(\w+)\}/g, (_, v) => String(vars[v] ?? ""));
 const pl = (key, c, vars = {}) => t(`${key}.${c === 1 ? "one" : "other"}`, { n: c, ...vars });
 /** Wording that comes from the engine (finding titles and explanations, notes), translated by its English text. */
@@ -625,8 +638,8 @@ function notices(done) {
   if (removedAi) rows.push(["sparkle-off", "c-ai", COPY.notice.ai]);
   rows.push(["eye-off", "c-muted", COPY.notice.visible(kindAll(state.items.filter(i => i.out)))]);
   const support = state.items.some(i => i.out?.verified)
-    ? `<div class="support"><p><span class="strong">UnMeta is free, with no ads or tracking.</span> If it saved you some worry, a coffee keeps it that way.</p>
-        <a class="btn secondary support-btn" href="${SUPPORT_URL}" target="_blank" rel="noopener noreferrer">${ic("coffee")}Buy me a coffee<span class="vh"> (opens in a new tab)</span>${ic("external", "ic ext")}</a></div>`
+    ? `<div class="support"><p><span class="strong">${esc(t("support.free"))}</span> ${esc(t("support.ask"))}</p>
+        <a class="btn secondary support-btn" href="${SUPPORT_URL}" target="_blank" rel="noopener noreferrer">${ic("coffee")}${esc(t("support.button"))}<span class="vh"> ${esc(t("support.newTab"))}</span>${ic("external", "ic ext")}</a></div>`
     : "";
   return `<section class="good" aria-labelledby="goodTitle">
       <h2 id="goodTitle" class="label">${COPY.notice.title}</h2>

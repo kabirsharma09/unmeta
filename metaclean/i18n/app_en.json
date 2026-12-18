@@ -153,5 +153,9 @@
  "skipped.limits": "Photos can be up to 200 MB, videos and audio up to 4 GB.",
  "skipped.many": "You can add up to {max} files at a time.",
  "skipped.type.one": "1 file isn't a photo, video, recording or document UnMeta can read, and was skipped.",
- "skipped.type.other": "{n} files aren't photos, videos, recordings or documents UnMeta can read, and were skipped."
+ "skipped.type.other": "{n} files aren't photos, videos, recordings or documents UnMeta can read, and were skipped.",
+ "support.ask": "If it saved you some worry, a coffee keeps it that way.",
+ "support.button": "Buy me a coffee",
+ "support.free": "UnMeta is free, with no ads or cookies.",
+ "support.newTab": "(opens in a new tab)"
 }
