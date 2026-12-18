@@ -588,6 +588,16 @@ APP = {
     "support.button": "Offrez-moi un café",
     "support.free": "UnMeta est gratuit, sans pub ni cookies.",
     "support.newTab": "(s’ouvre dans un nouvel onglet)",
+    "aiv.kept.body": "Vous avez choisi de les garder, donc {apps} ajouteront probablement encore une étiquette.",
+    "aiv.kept.title": "Données d’étiquette IA conservées",
+    "aiv.left.body": "UnMeta n’a pas pu tout supprimer, donc {apps} pourraient encore ajouter une étiquette.",
+    "aiv.left.title": "Il reste des données d’étiquette IA",
+    "aiv.none.body": "Instagram, TikTok et d’autres peuvent encore ajouter une étiquette par leur propre détection, comme des filigranes invisibles.",
+    "aiv.none.title": "Aucune donnée d’étiquette IA à lire pour les applis",
+    "aiv.removed.body": "Plus rien à lire pour {apps}. Ils peuvent toujours détecter l’IA par eux-mêmes.",
+    "aiv.removed.title": "Données d’étiquette IA supprimées",
+    "aiv.warn.body": "Contient des données cachées d’étiquette IA (Content Credentials ou IPTC) que ces applis lisent. Nettoyez avant de publier.",
+    "aiv.warn.title": "Étiquette IA probable sur : {apps}",
 }
 
 TEXT = {

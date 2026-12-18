@@ -38,6 +38,16 @@ const EN = /*EN-START*/{
  "add.done.photo": "Add more photos",
  "add.review.other": "Add files",
  "add.review.photo": "Add photos",
+ "aiv.kept.body": "You chose to keep it, so {apps} will likely still label it.",
+ "aiv.kept.title": "AI label data kept",
+ "aiv.left.body": "UnMeta couldn't remove all of it, so {apps} may still label it.",
+ "aiv.left.title": "Some AI label data is still there",
+ "aiv.none.body": "Instagram, TikTok and others can still add a label through their own detection, such as invisible watermarks.",
+ "aiv.none.title": "No AI label data for apps to read",
+ "aiv.removed.body": "Nothing is left for {apps} to read. They can still detect AI on their own.",
+ "aiv.removed.title": "AI label data removed",
+ "aiv.warn.body": "It carries hidden AI label data (Content Credentials or IPTC) that these apps read. Clean it before you post.",
+ "aiv.warn.title": "Likely AI label on: {apps}",
  "allDetails": "Show every detail ({n})",
  "announce.cleaned.audio.one": "1 recording cleaned and checked.",
  "announce.cleaned.audio.other": "{n} recordings cleaned and checked.",
@@ -564,6 +574,32 @@ function setActivity(s, holdMs = 0) {
 }
 
 // ---------------------------------------------------------------- render
+/** Which apps read the AI-label data in a file. Meta (Instagram, Facebook) reads C2PA Content Credentials and the IPTC
+ * Digital Source Type; LinkedIn, TikTok and YouTube read C2PA. Plain Content Credentials that don't say AI was used only
+ * get LinkedIn's "CR" badge. Other hints (an AI app's name in a text field) aren't read by these apps, so they don't count. */
+const AI_APPS = ["Instagram", "Facebook", "LinkedIn", "TikTok", "YouTube"];
+const AI_VERDICT = /^(AI-generated|AI-edited|Algorithmically generated|Synthetic composite)/;
+function labelApps(rep) {
+  const apps = new Set();
+  for (const s of rep?.ai_signals || []) {
+    const ai = AI_VERDICT.test(s.verdict);
+    if (s.signal.startsWith("C2PA")) (ai ? AI_APPS : ["LinkedIn"]).forEach(a => apps.add(a));
+    else if (s.signal === "IPTC DigitalSourceType" && ai) ["Instagram", "Facebook"].forEach(a => apps.add(a));
+  }
+  return AI_APPS.filter(a => apps.has(a));
+}
+/** One plain answer per photo or video: will apps put an AI label on it, before and after cleaning? */
+function aiVerdict(it) {
+  const kind = kindOf(it);
+  if ((kind !== "photo" && kind !== "video") || !it.report || it.status === "error" || it.status === "reading") return "";
+  const before = labelApps(it.report), after = it.out ? labelApps(it.out.after) : before;
+  const keptAi = it.keepKeys?.has("ai") || preset()?.options?.keepCategories?.includes("ai");
+  const state_ = !before.length ? "none" : !it.out ? "warn" : !after.length ? "removed" : keptAi ? "kept" : "left";
+  const apps = (it.out && after.length ? after : before).join(", ");
+  const icon = { none: "check", warn: "sparkle", removed: "sparkle-off", kept: "sparkle", left: "alert" }[state_];
+  return `<p class="aiv aiv-${state_}">${ic(icon)}<span><span class="strong">${esc(t(`aiv.${state_}.title`, { apps }))}</span> ${esc(t(`aiv.${state_}.body`, { apps }))}</span></p>`;
+}
+
 function card(it, i) {
   const name = esc(base(it.path));
   const src = it.preview ?? (it.out ? it.out.url : it.before);
@@ -619,7 +655,7 @@ function card(it, i) {
   }
   const cls = ["card", it.fresh && "fresh", first && "just-done", it.out && "is-done"].filter(Boolean).join(" ");
   it.fresh = false;
-  return `<article class="${cls}" aria-labelledby="ph-${it.uid}">${thumb}<div class="card-body"><div class="head"><div class="who"><h2 class="name" id="ph-${it.uid}" title="${name}">${name}</h2>${pill}</div>${right}</div>${body}</div>${remove}</article>`;
+  return `<article class="${cls}" aria-labelledby="ph-${it.uid}">${thumb}<div class="card-body"><div class="head"><div class="who"><h2 class="name" id="ph-${it.uid}" title="${name}">${name}</h2>${pill}</div>${right}</div>${aiVerdict(it)}${body}</div>${remove}</article>`;
 }
 
 /** Every detail the engine found, for people who want the full technical list (like a forensics tool shows). */

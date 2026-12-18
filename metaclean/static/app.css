@@ -949,3 +949,12 @@ body[data-screen="list"] .menu.langs { display: none !important; }
   .kinds b { color: var(--ink-2); }
   .removes a { min-height: 30px; padding: 3px 9px 3px 7px; }
 }
+
+/* AI-label verdict on each photo or video card */
+.aiv { display: flex; gap: 8px; align-items: flex-start; margin: var(--space-3) 0 0; padding: 10px 12px; border-radius: 10px; font-size: 14px; line-height: 1.45; background: var(--paper-2); color: var(--ink); }
+.aiv .ic { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+.aiv .strong { display: block; font-weight: 600; }
+.aiv-warn, .aiv-kept, .aiv-left { border-left: 3px solid var(--alert); }
+.aiv-warn .ic, .aiv-kept .ic, .aiv-left .ic { color: var(--alert); }
+.aiv-removed { border-left: 3px solid var(--ink); }
+.aiv-none { background: none; padding: 0; color: var(--ink-2); font-size: 13px; }

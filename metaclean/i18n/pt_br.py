@@ -618,6 +618,16 @@ APP = {
     "support.button": "Me pague um café",
     "support.free": "O UnMeta é grátis, sem anúncios nem cookies.",
     "support.newTab": "(abre em uma nova aba)",
+    "aiv.kept.body": "Você escolheu mantê-los, então {apps} provavelmente ainda vão rotular.",
+    "aiv.kept.title": "Dados de rótulo de IA mantidos",
+    "aiv.left.body": "O UnMeta não conseguiu remover tudo, então {apps} ainda podem rotular.",
+    "aiv.left.title": "Ainda restam alguns dados de rótulo de IA",
+    "aiv.none.body": "Instagram, TikTok e outros ainda podem adicionar um rótulo pela própria detecção, como marcas d'água invisíveis.",
+    "aiv.none.title": "Nenhum dado de rótulo de IA para os apps lerem",
+    "aiv.removed.body": "Não sobrou nada para {apps} lerem. Eles ainda podem detectar IA por conta própria.",
+    "aiv.removed.title": "Dados de rótulo de IA removidos",
+    "aiv.warn.body": "Tem dados ocultos de rótulo de IA (Content Credentials ou IPTC) que esses apps leem. Limpe antes de postar.",
+    "aiv.warn.title": "Provável rótulo de IA em: {apps}",
 }
 
 TEXT = {

@@ -588,6 +588,16 @@ APP = {
     "support.button": "Spendier mir einen Kaffee",
     "support.free": "UnMeta ist kostenlos, ohne Werbung und ohne Cookies.",
     "support.newTab": "(öffnet in neuem Tab)",
+    "aiv.kept.body": "Du hast sie behalten, daher setzen {apps} wahrscheinlich weiter ein Label.",
+    "aiv.kept.title": "KI-Label-Daten behalten",
+    "aiv.left.body": "UnMeta konnte nicht alles entfernen, daher könnten {apps} weiter ein Label setzen.",
+    "aiv.left.title": "Einige KI-Label-Daten sind noch da",
+    "aiv.none.body": "Instagram, TikTok und andere können trotzdem selbst ein Label setzen, etwa über unsichtbare Wasserzeichen.",
+    "aiv.none.title": "Keine KI-Label-Daten, die Apps lesen könnten",
+    "aiv.removed.body": "Für {apps} ist nichts mehr zu lesen. KI erkennen können sie trotzdem selbst.",
+    "aiv.removed.title": "KI-Label-Daten entfernt",
+    "aiv.warn.body": "Enthält versteckte KI-Label-Daten (Content Credentials oder IPTC), die diese Apps lesen. Vor dem Posten bereinigen.",
+    "aiv.warn.title": "Wahrscheinlich KI-Label auf: {apps}",
 }
 
 TEXT = {
