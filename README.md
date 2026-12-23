@@ -23,6 +23,7 @@ AI-generator prompt chunks (Stable Diffusion, ComfyUI, NovelAI…).
 
 ## For developers
 
+* Working on this project, or using an AI assistant on it? Start with [AGENTS.md](AGENTS.md).
 * Research, feature priorities, stack and wireframes: [docs/RESEARCH_AND_PLAN.md](docs/RESEARCH_AND_PLAN.md)
 * Website: `unmeta serve` · Engine (TypeScript, runs in the browser): [engine/](engine/) · CLI: `metaclean --help`
 
